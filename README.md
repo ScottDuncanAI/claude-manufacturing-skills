@@ -18,6 +18,49 @@ Ask a general-purpose model for a PFD and you get a steam coil above the liquid 
 
 Additional skills will be added over time.
 
+## The symbol library
+
+The most common piece of feedback on the first release was that there was no
+standard symbol set — the drawings were assembled from geometry written inline,
+so a valve was a valve only because the coordinates happened to make one.
+
+There are now **52 symbols**, and they are the single source of truth for every
+shape the skill draws. Nothing is hand-drawn inline any more.
+
+![Contact sheet of all 52 symbols: instruments, valve bodies, actuators, self-acting valves, equipment and fittings](skills/pfd-generator/examples/symbol-library.png)
+
+They were **drawn from scratch**, from the definition of each symbol rather than
+by tracing artwork — nothing was copied, converted, or imported from ISA-5.1,
+ISO 10628, a vendor library, or a stencil download. What a standard communicates
+is a convention (a circle is an instrument; two triangles apex to apex are a
+valve); what a standards body owns is its published document. So these follow the
+conventions without reproducing anyone's artwork, and they are released
+**CC0-1.0** — public domain, no attribution required — so you can lift them into
+your own tooling. The reasoning and the rules for adding more are in
+[`PROVENANCE.md`](skills/pfd-generator/assets/symbols/PROVENANCE.md).
+
+Each symbol declares its connection points **and the direction each one faces**,
+and lines are routed port to port rather than written as coordinates:
+
+```python
+v    = d.vessel(560, 300, 800, 640, level=470)
+pump = d.pump(700, 800)
+d.route(v['bottom'], pump['suction'], via=[(None, 760)])   # leaves and arrives correctly
+d.loop(tic['bottom'], cv['signal'])                        # arrow lands ON the actuator
+```
+
+Facing direction is what makes this more than tidiness. A pump's suction faces
+left; approach it from the right and the line runs over the pump body and
+terminates on its far side, leaving an arrowhead that appears to point nowhere.
+The router will not do that, and the checker reports it if anything else does.
+
+Speaking of which: `check_layout.py` reports symbol collisions, labels buried
+under a symbol or a line, lines ending in open space, lines crossing the
+equipment they connect to, unlabelled sheet-edge stubs, and badly proportioned
+placements. It is a screen, not a proof — on an early draft of the example above
+it returned zero findings while a control valve sat off its own line. That is why
+the skill still renders every drawing and looks at it before delivering.
+
 ## Install
 
 Pick whichever matches how you use Claude. The first one needs no terminal, no git, and no coding.
@@ -78,8 +121,9 @@ Practically: you don't invoke a skill. You describe your problem, and the right 
 │   └── pfd-generator/
 │       ├── SKILL.md              instructions Claude loads
 │       ├── references/           detail loaded on demand, not up front
+│       ├── assets/symbols/       the 52 symbols, CC0, one SVG each
 │       ├── scripts/              deterministic code the skill calls
-│       └── examples/             sample output
+│       └── examples/             sample output and the script that made it
 └── templates/
     └── skill-template/           scaffold for a new skill
 ```
