@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 108" width="140" height="108"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/clarifier"
+     data-anchor-feed="8,40" data-anchor-overflow="132,30" data-anchor-sludge="70,100"
+     data-shell="16,24,124,88" data-liquid-level="30">
+  <title>Clarifier</title>
+  <desc>Open-topped settling basin with a centre feed well, a slowly rotating rake on a
+        top-mounted drive, and a sloping floor to the sludge draw-off. Feed enters the well
+        below the surface so it does not disturb the settled bed; clarified water leaves over
+        the peripheral weir at the surface; solids are raked to the centre and pulled off the
+        bottom.
+
+        Three streams, and a drawing that shows only two has lost one. The underflow is the
+        one that plugs, so show where the sludge goes rather than ending the line in space,
+        and show the rake drive - a clarifier with no rake is a settling tank, which is a
+        different item with a different residence time.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M16,24 L16,60 L70,88 L124,60 L124,24 Z" class="pid-fill" fill="#f7f8fa"
+        stroke="none"/>
+  <path d="M16,24 L16,60 L70,88 L124,60 L124,24"/>
+  <g stroke-width="1" stroke-dasharray="6,4" class="pid-aid">
+    <line x1="20" y1="30" x2="120" y2="30"/>
+  </g>
+  <rect x="58" y="4" width="24" height="14" class="pid-bg" fill="#ffffff"
+        stroke-width="1.6"/>
+  <line x1="70" y1="18" x2="70" y2="80" stroke-width="1.6"/>
+  <g stroke-width="1.4">
+    <line x1="56" y1="30" x2="56" y2="52"/>
+    <line x1="84" y1="30" x2="84" y2="52"/>
+    <line x1="70" y1="80" x2="32" y2="62"/>
+    <line x1="70" y1="80" x2="108" y2="62"/>
+  </g>
+
+  <g data-nozzle="feed">
+    <line x1="8" y1="40" x2="16" y2="40"/>
+    <line class="pid-flange" x1="8" y1="35" x2="8" y2="45" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="overflow">
+    <line x1="124" y1="30" x2="132" y2="30"/>
+    <line class="pid-flange" x1="132" y1="25" x2="132" y2="35" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="sludge">
+    <line x1="70" y1="88" x2="70" y2="100"/>
+    <line class="pid-flange" x1="65" y1="100" x2="75" y2="100" stroke-width="2.2"/>
+  </g>
+</svg>

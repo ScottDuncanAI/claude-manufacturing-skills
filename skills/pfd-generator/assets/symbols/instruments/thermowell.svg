@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="instruments/thermowell"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32" data-anchor-connection="24,14">
+  <title>Thermowell</title>
+  <desc>Tapered well penetrating the line, with the instrument connection at the top. Draw
+        one wherever a temperature element is in a pressurised or corrosive service, so the
+        element can be pulled without breaking containment. The element itself is a balloon
+        on the connection anchor, not part of this symbol.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="44" y2="32"/>
+  <path d="M20,14 L28,14 L26,36 L22,36 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

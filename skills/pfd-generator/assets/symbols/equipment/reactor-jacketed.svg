@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 158" width="108" height="158"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/reactor-jacketed"
+     data-anchor-top="40,32" data-anchor-bottom="56,152"
+     data-anchor-jacket-in="100,118" data-anchor-jacket-out="100,60"
+     data-liquid-level="76" data-shell="28,40,84,124">
+  <title>Jacketed agitated reactor</title>
+  <desc>Inner vessel with a top-entry agitator inside an outer jacket. The jacket is a second
+        pressure envelope with its own relief requirement - it is not part of the vessel.
+        Heating and cooling both go through it, so a batch temperature controller normally
+        cascades to a jacket service temperature rather than driving steam directly. Show the
+        agitator, the level, and which service the jacket is on; a jacket drawn with an inlet
+        and no outlet is an open loop.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M20,48 L20,126 A36,20 0 0 0 92,126 L92,48" stroke-width="1.8"/>
+  <path d="M28,40 L28,124 A28,16 0 0 0 84,124 L84,40 Z" class="pid-fill" fill="#f7f8fa"/>
+  <line x1="28" y1="40" x2="84" y2="40"/>
+  <g stroke-width="1" stroke-dasharray="6,4" class="pid-aid">
+    <line x1="28" y1="76" x2="84" y2="76"/>
+  </g>
+  <rect x="46" y="10" width="20" height="16" class="pid-bg" fill="#ffffff" stroke-width="1.6"/>
+  <line x1="56" y1="26" x2="56" y2="108" stroke-width="1.6"/>
+  <g stroke-width="1.8" stroke-linejoin="round">
+    <path d="M44,102 L56,108 L68,102"/>
+    <path d="M44,114 L56,108 L68,114"/>
+  </g>
+  <g data-nozzle="top">
+    <line x1="40" y1="40" x2="40" y2="32"/>
+    <line class="pid-flange" x1="35" y1="32" x2="45" y2="32" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="bottom">
+    <line x1="56" y1="140" x2="56" y2="152"/>
+    <line class="pid-flange" x1="51" y1="152" x2="61" y2="152" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="jacket-in">
+    <line x1="92" y1="118" x2="100" y2="118"/>
+    <line class="pid-flange" x1="100" y1="113" x2="100" y2="123" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="jacket-out">
+    <line x1="92" y1="60" x2="100" y2="60"/>
+    <line class="pid-flange" x1="100" y1="55" x2="100" y2="65" stroke-width="2.2"/>
+  </g>
+</svg>

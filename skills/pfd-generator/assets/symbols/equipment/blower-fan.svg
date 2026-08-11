@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 66" width="60" height="66"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/blower-fan"
+     data-anchor-inlet="4,34" data-anchor-discharge="34,4"
+     data-shell="12,16,56,62" data-flow="axial-inlet-to-radial-discharge">
+  <title>Blower or centrifugal fan</title>
+  <desc>Scroll casing with radial blades on a hub. Low pressure rise, high volume - combustion
+        air, ventilation, conveying air, and vacuum service. Air enters axially at the inlet
+        and leaves radially. Draw a damper or a variable speed drive on it: a fan throttled
+        on the inlet and a fan throttled on the discharge are different schemes and the
+        drawing should say which.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <circle cx="34" cy="34" r="18" class="pid-bg" fill="#ffffff"/>
+  <g stroke-width="1.5">
+    <line x1="34" y1="24" x2="34" y2="20"/>
+    <line x1="44" y1="34" x2="48" y2="34"/>
+    <line x1="34" y1="44" x2="34" y2="48"/>
+    <line x1="24" y1="34" x2="20" y2="34"/>
+    <line x1="41" y1="27" x2="44" y2="24"/>
+    <line x1="41" y1="41" x2="44" y2="44"/>
+    <line x1="27" y1="41" x2="24" y2="44"/>
+    <line x1="27" y1="27" x2="24" y2="24"/>
+  </g>
+  <circle cx="34" cy="34" r="4" fill="currentColor" stroke="none"/>
+  <line x1="4" y1="34" x2="16" y2="34"/>
+  <line x1="34" y1="16" x2="34" y2="4"/>
+  <line x1="24" y1="49" x2="18" y2="62" stroke-width="1.6"/>
+  <line x1="44" y1="49" x2="50" y2="62" stroke-width="1.6"/>
+  <line x1="12" y1="62" x2="56" y2="62" stroke-width="1.6"/>
+  <g class="pid-flange" stroke-width="2">
+    <line x1="4" y1="29" x2="4" y2="39"/>
+    <line x1="29" y1="4" x2="39" y2="4"/>
+  </g>
+</svg>

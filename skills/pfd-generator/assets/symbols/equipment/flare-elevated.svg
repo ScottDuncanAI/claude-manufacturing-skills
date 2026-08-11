@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 164" width="76" height="164"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/flare-elevated"
+     data-anchor-flare-gas="38,156" data-anchor-steam="8,120" data-anchor-pilot="68,120"
+     data-shell="30,28,46,140">
+  <title>Elevated flare</title>
+  <desc>Stack with a flare tip, smokeless steam to the tip and a pilot gas supply. Elevated
+        rather than ground: the flame is at height, so radiation and the sterile area are set
+        by stack height, and that belongs in a note.
+
+        All three connections earn their place. Without the pilot the flare goes out and the
+        header vents raw hydrocarbon; without steam it smokes. The flare header itself is the
+        one line on a plant that must never be blocked in - no isolation valve, no restriction
+        orifice, nothing that can shut it. A knockout drum and a liquid seal belong upstream
+        of the stack base; draw them as separate items.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M26,28 Q30,12 34,20 Q38,4 42,20 Q46,12 50,28" stroke-width="1.8"/>
+  <path d="M30,44 L24,28 L52,28 L46,44" class="pid-bg" fill="#ffffff"/>
+  <rect x="30" y="44" width="16" height="96" class="pid-fill" fill="#f7f8fa"/>
+  <line x1="22" y1="140" x2="54" y2="140" stroke-width="2.2"/>
+
+  <g data-nozzle="flare-gas">
+    <line x1="38" y1="140" x2="38" y2="156"/>
+    <line class="pid-flange" x1="33" y1="156" x2="43" y2="156" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="steam">
+    <path d="M8,120 L22,120 L22,34 L26,34" stroke-width="1.4"/>
+    <line class="pid-flange" x1="8" y1="115" x2="8" y2="125" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="pilot">
+    <path d="M68,120 L54,120 L54,34 L50,34" stroke-width="1.4"/>
+    <line class="pid-flange" x1="68" y1="115" x2="68" y2="125" stroke-width="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 164" width="96" height="164"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/vessel-vertical"
+     data-anchor-top="42,6" data-anchor-bottom="42,158"
+     data-anchor-side-upper="84,58" data-anchor-side-lower="84,110"
+     data-tangent-lines="32,132" data-shell="12,32,72,132">
+  <title>Vertical vessel, 2:1 elliptical heads</title>
+  <desc>Shell x 12 to 72, tangent lines at y=32 and y=132. Heads drawn as 2:1 ellipses
+        (rx 30, ry 15). Nozzles land on the straight shell only, never on head curvature.
+        Dashed tangent lines are a drafting aid - delete them for a clean sheet.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M12,32 A30,15 0 0 1 72,32 L72,132 A30,15 0 0 1 12,132 Z" class="pid-fill" fill="#f7f8fa"/>
+  <g stroke-width="0.9" stroke-dasharray="5,4" class="pid-aid">
+    <line x1="12" y1="32" x2="72" y2="32"/>
+    <line x1="12" y1="132" x2="72" y2="132"/>
+  </g>
+  <g data-nozzle="top">
+    <line x1="42" y1="17" x2="42" y2="6"/>
+    <line class="pid-flange" x1="37" y1="6" x2="47" y2="6" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="bottom">
+    <line x1="42" y1="147" x2="42" y2="158"/>
+    <line class="pid-flange" x1="37" y1="158" x2="47" y2="158" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="side-upper">
+    <line x1="72" y1="58" x2="84" y2="58"/>
+    <line class="pid-flange" x1="84" y1="53" x2="84" y2="63" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="side-lower">
+    <line x1="72" y1="110" x2="84" y2="110"/>
+    <line class="pid-flange" x1="84" y1="105" x2="84" y2="115" stroke-width="2.2"/>
+  </g>
+</svg>

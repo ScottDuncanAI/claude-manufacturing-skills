@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 48" width="44" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/steam-trap"
+     data-anchor-inlet="22,4" data-anchor-outlet="22,44">
+  <title>Steam trap</title>
+  <desc>Passes condensate and holds back live steam. Drawn in a vertical drop off the low
+        point it drains. Every steam-heated exchanger, jacket, and tracer needs one, and a
+        drawing that shows steam entering equipment with no trap on the condensate side has
+        an open loop. Trap type (thermodynamic, float, bucket) goes in a note.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="22" y1="4" x2="22" y2="14"/>
+  <line x1="22" y1="34" x2="22" y2="44"/>
+  <rect x="8" y="14" width="28" height="20" class="pid-bg" fill="#ffffff"/>
+  <line x1="8" y1="34" x2="36" y2="14" stroke-width="1.4"/>
+</svg>
