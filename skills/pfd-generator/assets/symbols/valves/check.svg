@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/check"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Check valve, swing type</title>
+  <desc>Self acting, takes no actuator. Flow is left to right. The disc line leans off the
+        seat toward the downstream side; mirror the whole symbol about x=24 to reverse flow.
+        The arrow above the body is optional but removes all ambiguity in a review.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff"/>
+  <line x1="24" y1="32" x2="31" y2="28.6" stroke-width="2.6"/>
+  <g stroke-width="1.2" class="pid-aid">
+    <line x1="16" y1="11" x2="30" y2="11"/>
+    <path d="M27,8 L32,11 L27,14" fill="none"/>
+  </g>
+</svg>

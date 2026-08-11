@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 22" width="48" height="22"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/actuators/motor"
+     data-anchor-stem="24,20" data-anchor-signal="33,9">
+  <title>Motor operated actuator</title>
+  <desc>MOV. Slow acting, holds last position on power loss, so the fail position note
+        should say FL rather than FC or FO. Signal enters from the side at (33,9). The M is
+        part of the symbol, not a tag; the tag is drawn on the sheet beside it.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="24" y1="20" x2="24" y2="18"/>
+  <circle cx="24" cy="9" r="9" class="pid-bg" fill="#ffffff"/>
+  <text x="24" y="12.5" font-family="Helvetica, Arial, sans-serif" font-size="10"
+        text-anchor="middle" fill="currentColor" stroke="none">M</text>
+</svg>

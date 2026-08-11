@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" width="38" height="38"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"
+     data-symbol="instruments/bubble-plc"
+     data-anchor-center="19,19" data-anchor-top="19,1" data-anchor-bottom="19,37"
+     data-anchor-left="1,19" data-anchor-right="37,19">
+  <title>Instrument balloon, programmable logic control (PLC)</title>
+  <desc>Diamond inscribed in a square. Logic solver - interlocks, permissives, and trip
+        functions, as distinct from the DCS regulatory layer. Carries no text: the tag is
+        drawn on the sheet. Note the connection anchors sit on the square, not the circle,
+        so this symbol reads wider than the round balloons.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="1" y="1" width="36" height="36" class="pid-bg" fill="#ffffff"/>
+  <path d="M1,19 L19,1 L37,19 L19,37 Z" fill="none"/>
+</svg>

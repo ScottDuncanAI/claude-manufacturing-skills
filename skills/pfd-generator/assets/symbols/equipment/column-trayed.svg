@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 220" width="96" height="220"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/column-trayed"
+     data-anchor-overhead="46,6" data-anchor-reflux="8,52" data-anchor-feed="8,116"
+     data-anchor-bottoms="46,214" data-anchor-reboiler-return="88,178"
+     data-tangent-lines="30,192" data-shell="21,30,71,192">
+  <title>Trayed distillation column</title>
+  <desc>Shell x 21 to 71, tangent lines y=30 and y=192, 2:1 elliptical heads. Trays alternate
+        with downcomers so vapour and liquid traffic reads correctly. Tray count here is
+        symbolic - state the actual count in a note rather than drawing all of them.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M21,30 A25,12 0 0 1 71,30 L71,192 A25,12 0 0 1 21,192 Z" class="pid-fill" fill="#f7f8fa"/>
+  <g stroke-width="1.3">
+    <path d="M21,64 L63,64 M63,64 L63,74"/>
+    <path d="M71,90 L29,90 M29,90 L29,100"/>
+    <path d="M21,116 L63,116 M63,116 L63,126"/>
+    <path d="M71,142 L29,142 M29,142 L29,152"/>
+    <path d="M21,168 L63,168 M63,168 L63,178"/>
+  </g>
+  <g data-nozzle="overhead">
+    <line x1="46" y1="18" x2="46" y2="6"/>
+    <line class="pid-flange" x1="41" y1="6" x2="51" y2="6" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="reflux">
+    <line x1="21" y1="52" x2="8" y2="52"/>
+    <line class="pid-flange" x1="8" y1="47" x2="8" y2="57" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="feed">
+    <line x1="21" y1="116" x2="8" y2="116"/>
+    <line class="pid-flange" x1="8" y1="111" x2="8" y2="121" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="bottoms">
+    <line x1="46" y1="204" x2="46" y2="214"/>
+    <line class="pid-flange" x1="41" y1="214" x2="51" y2="214" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="reboiler-return">
+    <line x1="71" y1="178" x2="88" y2="178"/>
+    <line class="pid-flange" x1="88" y1="173" x2="88" y2="183" stroke-width="2.2"/>
+  </g>
+</svg>

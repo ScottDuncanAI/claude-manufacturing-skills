@@ -14,9 +14,10 @@ The output is judged by an engineer who will spot a backwards arrowhead, a steam
 1. **No hidden text.** Every label must be fully readable. Nothing may sit under a line, balloon, valve, vessel, or another label.
 2. **No crossing process lines.** Solve crossings by re-planning elevations, not by drawing over. If one is truly unavoidable, draw a proper line jump (semicircular hop).
 3. **Control loops must be complete and directional.** Every loop is measurement → controller → final element, with an arrowhead on each leg. A signal line without an arrowhead is a defect.
-4. **Text is real `<text>`, never glyph paths or outlines.** The user must be able to edit labels in a text editor. Never emit a matplotlib/Illustrator-style SVG where letters are `<use>` or `<path>` references.
-5. **Minimum font size 8.5.** Tag text 10–11.5, line labels 11–13, title 20–22. Nothing smaller than 8.5 survives a slide deck.
-6. **Elevations must be physically true.** See Rule of elevation below.
+4. **Text is real `<text>`, never glyph paths or outlines.** The user must be able to edit labels in a text editor. Never emit a matplotlib/Illustrator-style SVG where *letters* are `<use>` or `<path>` references. This rule is about letterforms only — symbols are `<g>` groups of real geometry, which is what the library emits and is exactly what keeps the file editable in Illustrator and PowerPoint.
+5. **Symbols come from the library, never from hand-drawn coordinates.** `assets/symbols/` holds all 50. If a shape is missing, say so and pick the nearest one — do not invent geometry inline.
+6. **Minimum font size 8.5.** Tag text 10–11.5, line labels 11–13, title 20–22. Nothing smaller than 8.5 survives a slide deck.
+7. **Elevations must be physically true.** See Rule of elevation below.
 
 ### Workflow
 
@@ -55,46 +56,91 @@ Write a Python script that emits the SVG. Never hand-type raw SVG for a full dra
 
 Every drawing goes through at least three revisions. A script with named coordinates makes "shift the steam header down 40" a one-line change; hand-typed SVG makes it a rewrite.
 
-Emit in this order: vessel bodies and fills, external pipes, vessel internals (coils, dip pipes), equipment details, then balloons and valves last with white fill. Internals drawn before the vessel fill get painted over; balloons drawn before pipes get a line through the tag.
+Emit in this order: equipment, external pipes, equipment details, then balloons and valves last — their white fill is what hides the pipe running behind a tag. Balloons drawn before pipes get a line through the tag.
 
-`scripts/pid_lib.py` provides the primitives: `bubble`, `cvalve`, `pipe`, `sig`, `vessel`, `agitator`, `steam_trap`, `line_jump`, `legend`, `txt`. Read that file before writing the script and use it rather than reinventing symbols. Read `references/isa-conventions.md` for symbol and tag rules, and `references/layout-rules.md` for the collision geometry.
+**Never write a pipe path by hand. Route port to port.** Every equipment and valve method returns its connection points, and each one knows which way it faces:
+
+```python
+v    = d.vessel(560, 300, 800, 640, level=470)   # -> ports: top, bottom, side-upper…
+pump = d.pump(700, 800)
+d.route(v['bottom'], pump['suction'], d.BLUE, via=[(None, 760)])
+```
+
+`route()` leaves each nozzle along the way it faces and lands exactly on the other, so three whole classes of defect cannot happen: a line stopping one band short of the nozzle centre, a line crossing the equipment it was meant to connect to, and an arrowhead left pointing into space. `via` pins a run to a planned band `(None, y)` or corridor `(x, None)`; `jumps=[(x, y)]` emits a line hop and the break in the path together.
+
+**Controller outputs go through `loop()`, onto the valve's own signal port:**
+
+```python
+cv = d.cvalve(620, 400, "TV-101", fail="FC", actuator="above")
+d.loop(tic['bottom'], cv['signal'])              # arrow lands ON the actuator
+```
+
+`cvalve()` and `manual_valve()` return a `signal` port taken from the actuator symbol. Aiming an output at a coordinate you worked out by eye is how every signal arrow on a sheet ends up stopping just short of its valve — a defect a reviewer spots immediately.
+
+**Transmitters go on with `tap()`, tags with `equip_tag(of=…)`.** Both exist so that distance is a constant, not a decision:
+
+```python
+d.tap((760, 178), 'down', 'FT', '203')          # off a pipe
+d.tap(drum['shell'], 'left', 'LT', '202', y=500) # off a vessel wall
+d.equip_tag('V-201', service='REFLUX DRUM', of=drum, side='below')
+```
+
+`tap()` places the balloon first and draws the lead to it, so every lead is straight, along one axis, and exactly `LEAD_LEN` long. Placing a balloon by eye and then drawing a line to it is what produces diagonal leads of assorted lengths — the single thing that most makes a sheet look amateur.
+
+`equip_tag(of=…)` sits `TAG_OFFSET` from the equipment body. **To clear an obstruction change `side`, or slide along that edge with `along=` — never change the distance.** A tag that drifts is a tag whose owner a reader has to guess.
+
+Use `d.pipe()` / `d.sig()` / `d.lead(x1,y1,x2,y2)` with raw coordinates only for something genuinely irregular, and say why in a comment.
+
+Two things to know about sizing. Symbols have a fixed aspect ratio, so `vessel(x0, y0, x1, y1)` and `symbol(id, box=…)` **fit** into the box and centre what is left over rather than stretching. Ask for a box near the symbol's own proportions; `check_layout.py` reports it when you do not. And `cvalve(actuator='below')` mirrors the valve about the process line, which moves the actuator and the stem but leaves inlet and outlet exactly where they are.
+
+`scripts/symbols.py` loads the 50 symbols; `python symbols.py` lists every id with its anchors. `scripts/pid_lib.py` wraps the common ones — `bubble`, `cvalve`, `manual_valve`, `inline`, `vessel`, `pump`, `steam_trap`, `agitator`, plus `pipe`, `sig`, `lead`, `line_jump`, `txt`, `title`, `notes`, `legend`, `equip_tag`, `design_basis`, `revision` — and `d.symbol(id, box=…)` reaches everything else. Read `references/symbol-index.md` to choose a symbol, `pid_lib.py` before writing the script, `references/isa-conventions.md` for tag rules, and `references/layout-rules.md` for the layout geometry.
 
 #### 4. Render, look at it, and fix — then repeat
 
 **This step is mandatory and is the difference between a passable drawing and a professional one.** Do not deliver a P&ID you have not looked at.
 
-This step needs `cairosvg` and `pillow` (see `scripts/requirements.txt`). Install them once before the first render rather than discovering the gap mid-loop.
+Run the machine check first — it is instant and catches what is tedious to see by eye:
 
 ```bash
-pip install -r scripts/requirements.txt -q   # add --break-system-packages on a managed Python
 python3 build_pid.py
-python3 -c "import cairosvg; cairosvg.svg2png(url='out.svg', write_to='preview.png', output_width=1680)"
+python3 scripts/check_layout.py out.svg
 ```
 
-**If `cairosvg` will not install, do not skip this step and do not pretend the drawing was checked.** `cairosvg` needs native Cairo/GTK libraries that pip does not supply on Windows, so this fails routinely there. Fall back to a pure-Python renderer, which needs no native libraries:
+It reports symbol collisions, labels buried under a symbol **or under a line**, lines ending in open space, lines crossing a symbol to reach their own connection, boundary stubs with no destination label, and symbols fitted into a badly shaped box. Exit code is the number of findings.
 
-```bash
-pip install -q svglib pymupdf
-```
+Then render and actually look at it. `pid_lib.render()` tries each renderer installed on the machine and picks the best available, so this one call works everywhere:
 
 ```python
-from svglib.svglib import svg2rlg
-from reportlab.graphics import renderPDF
-import pymupdf
-renderPDF.drawToFile(svg2rlg('out.svg'), '_tmp.pdf')
-pymupdf.open('_tmp.pdf')[0].get_pixmap(dpi=120).save('preview.png')
+from pid_lib import render
+render('out.svg', 'preview.png', width=1680)
 ```
 
-**The fallback does not draw arrowheads.** Arrowheads are SVG `<marker>` elements, and neither `svglib` nor `pymupdf` supports markers — they render dashes, fonts, colors, and geometry faithfully, but every arrowhead silently disappears. So when you are on the fallback:
+It tries `cairosvg` first, then **headless Chrome or Edge**, then `svglib`. Chrome matters: `cairosvg` needs native Cairo that pip does not supply on Windows, and a browser is a real rendering engine that honours markers and CSS, so it is the faithful fallback there and needs nothing installed.
+
+**`svglib` — the last resort — does not draw arrowheads.** Arrowheads are SVG `<marker>` elements and it does not support them; geometry, dashes, fonts and colors are faithful but every arrowhead silently disappears. If `render()` reports it fell through to `svglib`:
 
 - Use the preview for what it is good at: collisions, overlaps, hidden text, elevations, crossed lines.
-- **A missing arrowhead in a fallback preview is a rendering artifact, not a defect.** Do not "fix" it. Chasing it will make you add duplicate arrows to a drawing that was already correct.
-- Verify directionality from the SVG source instead, which is more reliable than reading it off an image anyway: every `sig()` call and every `pipe(..., arrow=True)` should emit a `marker-end`. Count them and check each control loop leg has one.
-- Say in your final response that the preview was rendered without arrowheads and that directionality was confirmed from the source.
+- **A missing arrowhead there is a rendering artifact, not a defect.** Do not "fix" it — chasing it adds duplicate arrows to a drawing that was already correct.
+- Verify directionality from the SVG source instead: every `sig()` and every `pipe(..., arrow=True)` emits a `marker-end`. Check each control loop leg has one.
+- Say in your final response that the preview lacked arrowheads and that directionality was confirmed from the source.
 
-If neither renderer is available, deliver the SVG and state plainly that you could not view it and it has not been visually checked. An unchecked drawing presented as a checked one is the worst outcome this skill can produce.
+If no renderer is available at all, deliver the SVG and state plainly that you could not view it and it has not been visually checked. An unchecked drawing presented as a checked one is the worst outcome this skill can produce.
 
-Then open `preview.png` as an image (the Read tool in Claude Code, the `view` tool on claude.ai) and inspect it as an engineer would. Also crop and zoom the dense areas (control clusters, the vessel interior, instrument stacks) at 3200 px wide — collisions of a few pixels are invisible at full-sheet scale:
+`check_layout.py` is a screen, not a proof. It works on axis-aligned boxes, so it cannot see a pipe threaded through a gap or a symbol that is simply the wrong one. Passing it does not replace looking at the drawing.
+
+Then open `preview.png` as an image (the Read tool in Claude Code, the `view` tool on claude.ai) and **run the visual pass below**. Do not summarise it as "looks good" — answer each question, out loud, naming what you saw. A vague look is how a valve that sits off its own line survives a review.
+
+**The visual pass.** The checker measures geometry; this pass judges meaning, which is the part no bounding box can reach.
+
+1. **Follow every stream with your eye, source to destination.** Say where each one starts and ends. A line that cannot be traced end to end is either broken or crossing something.
+2. **Check each arrowhead individually.** Is it *touching* the thing it points at, on the side flow actually enters, and the same colour as its line? Controller output arrows are the ones that most often stop short.
+3. **Check every transmitter and gauge touches its equipment.** A lead ending a few pixels clear of a shell looks deliberate at full-sheet scale and wrong at 3200 px.
+4. **Read each tag and name what it labels.** If you hesitate over which symbol a tag belongs to, so will the reader.
+5. **Count the streams into and out of every vessel.** Does the balance close? Is there one draw-off per service, with branches as tees rather than extra nozzles?
+6. **Look at every line intersection.** Crossing with a jump is fine; crossing without one is a defect; two lines merging where you meant a branch is worse.
+7. **Ask whether the process is right**, not just the drawing: elevations against liquid level, fail positions against consequence, whether a pump is drawing from somewhere it can.
+
+Then crop and zoom the dense areas — control clusters, the vessel interior, instrument stacks, and **every nozzle and arrowhead** — at 3200 px wide. A three-pixel gap between an arrow and a valve is invisible at full-sheet scale and obvious when zoomed:
 
 ```python
 from PIL import Image
@@ -102,7 +148,9 @@ im = Image.open('z.png'); sx = 3200/1400
 im.crop((int(x0*sx), int(y0*sx), int(x1*sx), int(y1*sx))).save('zoom.png')
 ```
 
-Run the checklist in `references/layout-rules.md` against what you see. Fix and re-render until it passes. Expect 2–4 rounds. Common defects caught only by looking:
+Run the checklist in `references/layout-rules.md` against what you see. Fix and re-render until **both** the checker and the visual pass are clean. Expect 2–4 rounds.
+
+The two nets catch different things, and neither alone is enough. The checker is deterministic and cheap, so it runs first and every time; it cannot tell you a symbol is the wrong one or that a pump draws from nowhere. The visual pass sees meaning; it is not repeatable, so it must never be the only thing standing between a defect and the user. Common defects caught only by looking:
 - A symbol drawn from bad coordinates (two triangles merging into one blob)
 - A label overlapping the first balloon on its line
 - An arrowhead landing on the wrong side of a symbol
@@ -122,7 +170,7 @@ In the response, state briefly:
 
 Full detail in `references/isa-conventions.md`. The rules that matter most:
 
-- **Balloon type encodes location.** Plain circle = field mounted. Circle inside a square = DCS / shared display. Getting this wrong makes controllers look like local gauges.
+- **Balloon type encodes location.** Plain circle = field mounted (`bubble()`). Chord line = panel mounted (`panel=True`). Circle in a square = DCS / shared display (`shared=True`). Diamond in a square = logic solver, for interlocks and trips (`plc=True`). Getting this wrong makes controllers look like local gauges, or puts a trip in the regulatory layer.
 - **Tag = function letters + loop number.** First letter is the measured variable (F, L, P, T, A), following letters the function (I indicator, C controller, T transmitter, V valve). Every element of one loop shares a loop number: `TIC-101`, `TI-101`, `TV-101`.
 - **Signal lines are dashed, process lines are solid and heavier.** Distinguish by weight and dash, and put both in the legend.
 - **Arrow direction is semantic.** Into the controller = measurement. Out of the controller = output. A cascade master's output arrows into the slave controller and is labeled as a remote setpoint.
@@ -156,7 +204,7 @@ Restrained engineering palette, not a marketing graphic. Working defaults:
 | Vessel shell / liquid | `#f7f8fa` / `#dce8f5` | — |
 | NOT FOR CONSTRUCTION | `#b02418` | 1.4 |
 
-Add one color per additional service (cooling water, nitrogen, product) and put each in the legend. Balloons and valves get white fill so process lines do not show through them.
+Add one color per additional service (cooling water, nitrogen, product) and put each in the legend. Balloons and valves get white fill so process lines do not show through them — that is the `pid-bg` class the symbols carry, and it is why the sheet is light-only.
 
 ### What this skill does not do
 

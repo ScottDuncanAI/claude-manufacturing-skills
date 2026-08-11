@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30" height="30"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"
+     data-symbol="instruments/bubble-panel"
+     data-anchor-center="15,15" data-anchor-top="15,1" data-anchor-bottom="15,29"
+     data-anchor-left="1,15" data-anchor-right="29,15">
+  <title>Instrument balloon, panel mounted</title>
+  <desc>Circle with a solid horizontal line. Primary location, normally accessible to the
+        operator at a local or central panel. Carries no text: the tag is drawn on the
+        sheet, above and below the chord line.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <circle cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff"/>
+  <line x1="1" y1="15" x2="29" y2="15"/>
+</svg>

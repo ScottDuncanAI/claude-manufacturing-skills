@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/rupture-disc"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Rupture disc</title>
+  <desc>Non-reclosing relief device. The bowed disc faces the process side, so orientation
+        carries meaning - mirror it if the process is on the right. Burst pressure and the
+        disc type go in the tag and a note. Where a disc sits under a relief valve, draw
+        both and show the tell-tale pressure connection between them.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="44" y2="32"/>
+  <line x1="22" y1="20" x2="22" y2="44" stroke-width="2.2"/>
+  <path d="M22,20 Q34,32 22,44"/>
+</svg>

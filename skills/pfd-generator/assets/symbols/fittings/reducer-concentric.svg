@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/reducer-concentric"
+     data-anchor-large="4,32" data-anchor-small="44,32">
+  <title>Concentric reducer</title>
+  <desc>Both centrelines coincide, so the line stays on one elevation through the change.
+        The default reducer for vertical runs and for gas service. On a horizontal liquid
+        line running to a pump suction, use an eccentric reducer instead so vapour cannot
+        collect in the top of the taper.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="16" y2="32"/>
+  <line x1="32" y1="32" x2="44" y2="32"/>
+  <path d="M16,22 L32,27 L32,37 L16,42 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

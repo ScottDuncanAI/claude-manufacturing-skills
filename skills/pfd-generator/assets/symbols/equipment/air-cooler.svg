@@ -1,0 +1,43 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 92" width="124" height="92"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/air-cooler"
+     data-anchor-inlet="4,29" data-anchor-outlet="120,29"
+     data-shell="16,14,108,44">
+  <title>Air cooled exchanger, forced draft fin fan</title>
+  <desc>Finned tube bundle with a fan below it. No cooling water, so duty falls away on a
+        hot still day - state the design ambient in a note, because the approach temperature
+        is what limits the whole unit in summer. Louvres or variable pitch blades are the
+        normal control; draw them if the process outlet is temperature controlled.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="16" y="14" width="92" height="30" class="pid-fill" fill="#f7f8fa"/>
+  <g stroke-width="1.2">
+    <line x1="20" y1="22" x2="104" y2="22"/>
+    <line x1="20" y1="29" x2="104" y2="29"/>
+    <line x1="20" y1="36" x2="104" y2="36"/>
+  </g>
+  <line x1="4" y1="29" x2="16" y2="29"/>
+  <line x1="108" y1="29" x2="120" y2="29"/>
+  <g stroke-width="1.4">
+    <line x1="38" y1="44" x2="46" y2="60"/>
+    <line x1="86" y1="44" x2="78" y2="60"/>
+  </g>
+  <circle cx="62" cy="68" r="15" fill="none" stroke-width="1.6"/>
+  <g stroke-width="1.5">
+    <line x1="62" y1="68" x2="62" y2="55"/>
+    <line x1="62" y1="68" x2="73" y2="75"/>
+    <line x1="62" y1="68" x2="51" y2="75"/>
+  </g>
+  <circle cx="62" cy="68" r="3.2" fill="currentColor" stroke="none"/>
+  <g class="pid-flange" stroke-width="2">
+    <line x1="4" y1="24" x2="4" y2="34"/>
+    <line x1="120" y1="24" x2="120" y2="34"/>
+  </g>
+</svg>

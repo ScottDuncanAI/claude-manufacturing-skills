@@ -1,0 +1,56 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 96" width="124" height="96"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/reboiler-kettle"
+     data-anchor-vapour-out="52,10" data-anchor-feed="40,90" data-anchor-bottoms="100,90"
+     data-anchor-steam-in="4,48" data-anchor-condensate-out="4,64"
+     data-shell="27,26,97,76" data-liquid-level="38">
+  <title>Kettle reboiler</title>
+  <!-- The U-tube legs sit at exactly the steam and condensate nozzle elevations
+       (y=48 and y=64) and start at the tubesheet, so the tube side reads as one
+       continuous path in and out. Legs drawn off the nozzle elevations make the
+       bundle look unconnected to the streams feeding it. -->
+
+  <desc>Enlarged shell giving a disengaging space above the bundle, with a weir holding the
+        tube bundle submerged. Liquid from the column bottom enters below the level, boils
+        off the bundle, and vapour returns to the column; liquid over the weir is the
+        bottoms draw. The bundle must stay covered - an inlet or a level that sits below the
+        top of the tubes is a dry bundle and a fouling failure. Steam side needs a trap on
+        the condensate.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M27,26 L97,26 A13,25 0 0 1 97,76 L27,76 A13,25 0 0 1 27,26 Z"
+        class="pid-fill" fill="#f7f8fa"/>
+  <g stroke-width="1" stroke-dasharray="6,4" class="pid-aid">
+    <line x1="20" y1="38" x2="104" y2="38"/>
+  </g>
+  <line x1="90" y1="38" x2="90" y2="76" stroke-width="1.6"/>
+  <line x1="30" y1="42" x2="30" y2="70" stroke-width="1.4"/>
+  <path d="M30,48 L74,48 A8,8 0 0 1 74,64 L30,64" stroke-width="1.4"/>
+  <g data-nozzle="vapour-out">
+    <line x1="52" y1="26" x2="52" y2="10"/>
+    <line class="pid-flange" x1="47" y1="10" x2="57" y2="10" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="feed">
+    <line x1="40" y1="76" x2="40" y2="90"/>
+    <line class="pid-flange" x1="35" y1="90" x2="45" y2="90" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="bottoms">
+    <line x1="100" y1="70" x2="100" y2="90"/>
+    <line class="pid-flange" x1="95" y1="90" x2="105" y2="90" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="steam-in">
+    <line x1="4" y1="48" x2="30" y2="48"/>
+    <line class="pid-flange" x1="4" y1="43" x2="4" y2="53" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="condensate-out">
+    <line x1="4" y1="64" x2="30" y2="64"/>
+    <line class="pid-flange" x1="4" y1="59" x2="4" y2="69" stroke-width="2.2"/>
+  </g>
+</svg>

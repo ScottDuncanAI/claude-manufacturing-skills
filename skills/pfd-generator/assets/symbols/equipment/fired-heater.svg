@@ -1,0 +1,50 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 140" width="104" height="140"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/fired-heater"
+     data-anchor-inlet="4,58" data-anchor-outlet="100,86"
+     data-anchor-fuel="4,124" data-anchor-stack="52,4"
+     data-shell="14,44,90,132">
+  <title>Fired heater</title>
+  <desc>Radiant box with a process coil and burners on the floor, stack above. The coil is
+        the pressure boundary sitting in an open flame, so low flow is the hazard that
+        matters: a fired heater needs a low flow trip on every pass, not just an alarm.
+        Draw the fuel gas train with its own shutoff and the stack with a draft or oxygen
+        measurement. Convection section and air preheat are separate items if the design
+        has them.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="14" y="44" width="76" height="88" class="pid-fill" fill="#f7f8fa"/>
+  <rect x="44" y="10" width="16" height="34" class="pid-bg" fill="#ffffff"/>
+  <line x1="52" y1="10" x2="52" y2="4"/>
+  <path d="M22,58 L74,58 A7,7 0 0 1 74,72 L30,72 A7,7 0 0 1 30,86 L82,86"
+        stroke-width="1.4"/>
+  <g data-nozzle="inlet">
+    <line x1="4" y1="58" x2="22" y2="58"/>
+    <line class="pid-flange" x1="4" y1="53" x2="4" y2="63" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="outlet">
+    <line x1="82" y1="86" x2="100" y2="86"/>
+    <line class="pid-flange" x1="100" y1="81" x2="100" y2="91" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="fuel">
+    <line x1="4" y1="124" x2="22" y2="124"/>
+    <line class="pid-flange" x1="4" y1="119" x2="4" y2="129" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="stack">
+    <line class="pid-flange" x1="47" y1="4" x2="57" y2="4" stroke-width="2.2"/>
+  </g>
+  <g stroke-width="1.4">
+    <line x1="22" y1="124" x2="78" y2="124"/>
+    <line x1="36" y1="124" x2="36" y2="118"/>
+    <line x1="68" y1="124" x2="68" y2="118"/>
+    <path d="M31,118 L36,108 L41,118 Z"/>
+    <path d="M63,118 L68,108 L73,118 Z"/>
+  </g>
+</svg>

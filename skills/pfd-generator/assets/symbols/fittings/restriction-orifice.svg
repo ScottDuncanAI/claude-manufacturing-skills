@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/restriction-orifice"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Restriction orifice</title>
+  <desc>A plate fitted to drop pressure or limit flow, not to measure it - which is why it
+        carries no taps and no transmitter. The plate alone is the difference between this
+        and instruments/orifice-plate. Bore size and the design flow go in a note; a
+        restriction orifice sized on the wrong case is a silent bottleneck.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="44" y2="32"/>
+  <line x1="24" y1="22" x2="24" y2="42" stroke-width="2.2"/>
+</svg>

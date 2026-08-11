@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 72" width="48" height="72"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="instruments/rotameter"
+     data-anchor-inlet="24,68" data-anchor-outlet="24,4">
+  <title>Rotameter, variable area flowmeter</title>
+  <desc>Tapered tube, narrow at the bottom, with a float that rides higher as flow rises.
+        Drawn vertical with upward flow because that is the only orientation it works in -
+        rotate the symbol only if you genuinely mean an inclined installation. Local
+        indication; add a transmitter balloon only if the reading leaves the field.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="24" y1="68" x2="24" y2="56"/>
+  <line x1="24" y1="16" x2="24" y2="4"/>
+  <path d="M17,56 L31,56 L34,16 L14,16 Z" class="pid-bg" fill="#ffffff"/>
+  <circle cx="24" cy="40" r="5" fill="currentColor" stroke="none"/>
+</svg>

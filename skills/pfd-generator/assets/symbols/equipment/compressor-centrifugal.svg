@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" width="112" height="88"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/compressor-centrifugal"
+     data-anchor-suction="58,4" data-anchor-discharge="88,84"
+     data-shell="4,14,104,74" data-flow="suction-top-to-discharge-bottom">
+  <title>Centrifugal compressor</title>
+  <desc>Tapered casing with the driver coupled to its base by a shaft. The taper is the whole
+        content: wide is low pressure, narrow is high pressure, so the shape alone says which
+        way the gas goes. Suction is taken near the wide end and discharge near the narrow
+        one.
+
+        Every centrifugal compressor needs an anti-surge recycle from discharge back to
+        suction through a cooler - if the drawing has no recycle path, the control scheme is
+        incomplete. A suction knockout drum belongs upstream: liquid carryover destroys the
+        machine. Show the driver type in a note; a steam turbine drive changes the utility
+        balance and the trip scheme.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <circle cx="20" cy="44" r="16" class="pid-bg" fill="#ffffff"/>
+  <text x="20" y="50" font-family="Helvetica, Arial, sans-serif" font-size="15"
+        text-anchor="middle" fill="currentColor" stroke="none">M</text>
+  <line x1="36" y1="44" x2="44" y2="44" stroke-width="1.8"/>
+  <path d="M44,14 L104,30 L104,58 L44,74 Z" class="pid-bg" fill="#ffffff"/>
+
+  <g data-nozzle="suction">
+    <line x1="58" y1="18" x2="58" y2="4"/>
+    <line class="pid-flange" x1="53" y1="4" x2="63" y2="4" stroke-width="2"/>
+  </g>
+  <g data-nozzle="discharge">
+    <line x1="88" y1="62" x2="88" y2="84"/>
+    <line class="pid-flange" x1="83" y1="84" x2="93" y2="84" stroke-width="2"/>
+  </g>
+</svg>
