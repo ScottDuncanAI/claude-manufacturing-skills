@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 78" width="52" height="78"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/relief-psv"
+     data-anchor-inlet="26,70" data-anchor-outlet="46,50">
+  <title>Pressure relief valve, spring loaded, angle body</title>
+  <desc>Self acting, takes no actuator. Inlet on the bottom, outlet on the side (to flare,
+        header, or atmosphere). Spring zigzag on the stem denotes spring loading; a
+        pilot-operated PSV replaces the spring with a small pilot block. Set pressure
+        belongs in the tag, not the symbol.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M15,70 L37,70 L26,50 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M46,39 L46,61 L26,50 Z" class="pid-bg" fill="#ffffff"/>
+  <line x1="26" y1="50" x2="26" y2="44"/>
+  <polyline points="26,44 32,41 20,37 32,33 20,29 26,25" stroke-linejoin="round"/>
+  <line x1="26" y1="25" x2="26" y2="16"/>
+  <line x1="17" y1="16" x2="35" y2="16"/>
+</svg>

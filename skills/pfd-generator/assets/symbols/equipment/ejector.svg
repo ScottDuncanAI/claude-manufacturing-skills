@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" width="96" height="72"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/ejector"
+     data-anchor-motive="4,32" data-anchor-suction="34,68" data-anchor-discharge="92,32"
+     data-shell="14,16,84,48">
+  <title>Steam jet ejector</title>
+  <desc>Motive nozzle firing into a diverging diffuser, with the suction drawn in at the
+        throat between them. High velocity motive fluid entrains the suction stream and the
+        diffuser recovers pressure. No moving parts, which is why it is the usual first stage
+        of a vacuum system.
+
+        Three connections and all three matter: motive in, suction in, and a combined
+        discharge that is the sum of both. Label the motive steam pressure - an ejector is
+        sized on it, and a drawing that shows the suction and discharge but not the motive
+        supply is missing the thing that makes it work. Multi-stage sets have an intercondenser
+        between stages; draw each stage rather than one symbol.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M14,24 L14,40 L30,32 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M38,26 L38,38 L84,48 L84,16 Z" class="pid-bg" fill="#ffffff"/>
+
+  <g data-nozzle="motive">
+    <line x1="4" y1="32" x2="14" y2="32"/>
+    <line class="pid-flange" x1="4" y1="27" x2="4" y2="37" stroke-width="2"/>
+  </g>
+  <g data-nozzle="suction">
+    <line x1="34" y1="68" x2="34" y2="34"/>
+    <line class="pid-flange" x1="29" y1="68" x2="39" y2="68" stroke-width="2"/>
+  </g>
+  <g data-nozzle="discharge">
+    <line x1="84" y1="32" x2="92" y2="32"/>
+    <line class="pid-flange" x1="92" y1="27" x2="92" y2="37" stroke-width="2"/>
+  </g>
+</svg>

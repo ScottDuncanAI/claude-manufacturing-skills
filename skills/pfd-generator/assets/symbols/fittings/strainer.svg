@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52" width="48" height="52"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/strainer"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32" data-anchor-blowdown="27,46">
+  <title>Y-type strainer</title>
+  <desc>Screen in a leg below the line, with a blowdown connection at the bottom. Draw one
+        upstream of every pump, control valve, and flowmeter that a piece of weld slag would
+        ruin. Mesh size belongs in a note. A temporary startup strainer is the same symbol
+        with a note saying it comes out after commissioning.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="44" y2="32"/>
+  <path d="M20,32 L34,32 L27,46 Z" class="pid-bg" fill="#ffffff"/>
+  <g stroke-width="1.2">
+    <line x1="23" y1="37" x2="31" y2="37"/>
+    <line x1="25" y1="41" x2="29" y2="41"/>
+  </g>
+</svg>

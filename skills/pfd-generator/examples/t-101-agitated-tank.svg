@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<style>.pid-bg{fill:#ffffff}.pid-fill{fill:#f7f8fa}.pid-aid{opacity:.7}.pid-flange{stroke:currentColor}</style>
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1d4e89"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#a34a28"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#50565f"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#2a7f8f"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#3f7a4d"/></marker>
+</defs>
+<rect width="1500" height="1000" fill="#ffffff"/>
+<rect x="20" y="20" width="1460" height="960" fill="none" stroke="#b8bec7" stroke-width="1"/>
+<text x="45" y="60" font-size="21" font-weight="bold" fill="#111418" text-anchor="start">T-101 HEATED AGITATED TANK</text>
+<text x="45" y="82" font-size="11.5" font-weight="normal" fill="#5a6472" text-anchor="start">Steam coil heating | Temperature control on steam | Level control on outlet</text>
+<rect x="1278" y="42" width="177" height="24" fill="none" stroke="#b02418" stroke-width="1.4"/>
+<text x="1366" y="59" font-size="11" font-weight="bold" fill="#b02418" text-anchor="middle" letter-spacing="0.4">NOT FOR CONSTRUCTION</text>
+<g id="T-101" transform="translate(500,240) scale(2.5)" data-symbol="equipment/tank-agitated" data-fit-box="500,240,760,635" data-shell-box="542.5,320,717.5,550"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"><path xmlns="http://www.w3.org/2000/svg" d="M17,32 L17,124 A35,17 0 0 0 87,124 L87,32 Z" class="pid-fill" fill="#f7f8fa" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="17" y1="32" x2="87" y2="32" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1" stroke-dasharray="6,4" class="pid-aid">
+    <line x1="17" y1="70" x2="87" y2="70" />
+  </g>
+  <rect xmlns="http://www.w3.org/2000/svg" x="42" y="4" width="20" height="16" class="pid-bg" fill="#ffffff" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="52" y1="20" x2="52" y2="104" stroke-width="1.6" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M38,98 L52,104 L66,98" fill="none" />
+    <path d="M38,110 L52,104 L66,110" fill="none" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="top">
+    <line x1="32" y1="32" x2="32" y2="20" />
+    <line class="pid-flange" x1="27" y1="20" x2="37" y2="20" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="bottom">
+    <line x1="52" y1="141" x2="52" y2="152" />
+    <line class="pid-flange" x1="47" y1="152" x2="57" y2="152" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="side">
+    <line x1="87" y1="72" x2="99" y2="72" />
+    <line class="pid-flange" x1="99" y1="67" x2="99" y2="77" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="side-lower">
+    <line x1="87" y1="110" x2="99" y2="110" />
+    <line class="pid-flange" x1="99" y1="105" x2="99" y2="115" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="793.5" y="297.0" font-size="14" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="542.5,320,717.5,550">T-101</text>
+<text x="793.5" y="315.0" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="middle" letter-spacing="0.4" data-owner="542.5,320,717.5,550">AGITATED TANK</text>
+<text x="793.5" y="332.0" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="middle" data-owner="542.5,320,717.5,550">AG-101 top-entry turbine</text>
+<path d="M 717.5,420 L 562,420 L 562,438 L 700,438 L 700,456 L 562,456 L 562,474 L 700,474 L 700,515 L 717.5,515" fill="none" stroke="#a34a28" stroke-width="1.8" stroke-linejoin="round" data-internal="1"/>
+<path d="M 60,170 L 580,170 L 580,290" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<text x="60" y="140" font-size="11" font-weight="normal" fill="#5a6472" text-anchor="start">FEED FROM UPSTREAM</text>
+<text x="60" y="156" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">18.0 m&#179;/h  |  25 &#176;C</text>
+<path d="M 630,620 L 630,790 L 1420,790" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aBlue)"/>
+<text x="1420" y="778" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">PRODUCT TO DOWNSTREAM</text>
+<path d="M 1420,420 L 747.5,420" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<text x="1420" y="386.0" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">STEAM HEADER &#8212; 6 barg</text>
+<path d="M 747.5,515 L 1150,515 L 1150,690 L 1420,690" fill="none" stroke="#a34a28" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aRust)"/>
+<text x="1420" y="678" font-size="10" font-weight="normal" fill="#5a6472" text-anchor="end">TO CONDENSATE RETURN</text>
+<g transform="translate(1006,388)" data-symbol="valves/bodies/globe+valves/actuators/diaphragm"><g transform="translate(0,0)" data-symbol="valves/bodies/globe"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="6" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="26" x2="24" y2="20" />
+</g></g><g transform="translate(0,0)"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="16" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M12,16 A12,12 0 0 1 36,16 Z" class="pid-bg" fill="#ffffff" />
+</g></g></g>
+<text x="1030" y="455.0" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="1006,396,1054,444">TV-101  (FC)</text>
+<g transform="translate(0,1580) scale(1,-1)"><g transform="translate(876,758)" data-symbol="valves/bodies/globe+valves/actuators/diaphragm"><g transform="translate(0,0)" data-symbol="valves/bodies/globe"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="6" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="26" x2="24" y2="20" />
+</g></g><g transform="translate(0,0)"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="16" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M12,16 A12,12 0 0 1 36,16 Z" class="pid-bg" fill="#ffffff" />
+</g></g></g></g>
+<text x="900" y="763.0" font-size="10.5" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="876,766,924,814">LV-102  (FC)</text>
+<g transform="translate(196,138)" data-symbol="valves/bodies/gate+valves/actuators/handwheel"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="24" y2="20" />
+</g></g><g transform="translate(0,0)"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="10" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="14" y1="10" x2="34" y2="10" />
+</g></g></g>
+<text x="220" y="205.0" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="196,146,244,194">HV-101</text>
+<g transform="translate(1156,758)" data-symbol="valves/bodies/gate+valves/actuators/handwheel"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="24" y2="20" />
+</g></g><g transform="translate(0,0)"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="10" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="14" y1="10" x2="34" y2="10" />
+</g></g></g>
+<text x="1180" y="825.0" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="1156,766,1204,814">HV-102</text>
+<g transform="translate(1306,388)" data-symbol="valves/bodies/gate+valves/actuators/handwheel"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="24" y2="20" />
+</g></g><g transform="translate(0,0)"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="10" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="14" y1="10" x2="34" y2="10" />
+</g></g></g>
+<text x="1330" y="455.0" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="1306,396,1354,444">HV-103</text>
+<g transform="translate(1129.57,577.714) scale(0.928571)" data-symbol="fittings/steam-trap"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="22" y1="4" x2="22" y2="14" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="22" y1="34" x2="22" y2="44" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="8" y="14" width="28" height="20" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="8" y1="34" x2="36" y2="14" stroke-width="1.4" />
+</g></g>
+<text x="1194" y="633.2857142857143" font-size="10" font-weight="bold" fill="#111418" text-anchor="middle" data-owner="1129.57,590.714,1170.43,609.286">ST-101</text>
+<g transform="translate(460.929,356.429) scale(1.57143)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="484.5" y="378.0" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">TT</text>
+<text x="484.5" y="392.0" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">101</text>
+<line x1="542.5" y1="380" x2="506.5" y2="380" stroke="#343a46" stroke-width="1.2"/>
+<g transform="translate(460.929,201.429) scale(1.57143)" data-symbol="instruments/bubble-dcs"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
+</g></g>
+<text x="484.5" y="223" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">TIC</text>
+<text x="484.5" y="237" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">101</text>
+<path d="M 484.5,358 L 484.5,247" fill="none" stroke="#50565f" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 506.5,225 L 1030,225 L 1030,392" fill="none" stroke="#50565f" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<g transform="translate(460.929,476.429) scale(1.57143)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="484.5" y="498.0" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">LT</text>
+<text x="484.5" y="512.0" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">102</text>
+<line x1="542.5" y1="500" x2="506.5" y2="500" stroke="#343a46" stroke-width="1.2"/>
+<g transform="translate(296.429,476.429) scale(1.57143)" data-symbol="instruments/bubble-dcs"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
+</g></g>
+<text x="320" y="498" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">LIC</text>
+<text x="320" y="512" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">102</text>
+<path d="M 462.5,500 L 342,500" fill="none" stroke="#50565f" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 320,522 L 320,890 L 900,890 L 900,818" fill="none" stroke="#50565f" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<g transform="translate(306.429,88.4286) scale(1.57143)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="330.0" y="110.0" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">FI</text>
+<text x="330.0" y="124.0" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">103</text>
+<line x1="330" y1="170" x2="330" y2="134" stroke="#343a46" stroke-width="1.2"/>
+<g transform="translate(396.429,88.4286) scale(1.57143)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="420.0" y="110.0" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">TI</text>
+<text x="420.0" y="124.0" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">104</text>
+<line x1="420" y1="170" x2="420" y2="134" stroke="#343a46" stroke-width="1.2"/>
+<g transform="translate(1226.43,338.429) scale(1.57143)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1250.0" y="360.0" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">PI</text>
+<text x="1250.0" y="374.0" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">106</text>
+<line x1="1250" y1="420" x2="1250" y2="384" stroke="#343a46" stroke-width="1.2"/>
+<g transform="translate(676.429,824.429) scale(1.57143)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="700.0" y="846.0" font-size="11.5" font-weight="bold" fill="#111418" text-anchor="middle" data-inside="1">TI</text>
+<text x="700.0" y="860.0" font-size="10" font-weight="normal" fill="#111418" text-anchor="middle" data-inside="1">105</text>
+<line x1="700" y1="790" x2="700" y2="826" stroke="#343a46" stroke-width="1.2"/>
+<text x="60" y="680" font-size="11" font-weight="bold" fill="#111418" text-anchor="start" letter-spacing="0.4">NOTES</text>
+<text x="60" y="704" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">&#8226;  Coil stays submerged; low level trips steam.</text>
+<text x="60" y="722" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">&#8226;  Agitator stops on low level.</text>
+<text x="60" y="740" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="start">&#8226;  Conceptual: no relief, drains or vents.</text>
+<text x="700" y="940" font-size="9.5" font-weight="normal" fill="#5a6472" text-anchor="middle">Design basis: 18.0 m3/h feed | 25 to 78 degC | coil duty 0.9 MW | 1,500 kg/h steam at 6 barg | control valves ~50% open at design</text>
+<line x1="60" y1="966" x2="105" y2="966" stroke="#1d4e89" stroke-width="2.8"/>
+<text x="115" y="971" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Process liquid</text>
+<line x1="270" y1="966" x2="315" y2="966" stroke="#a34a28" stroke-width="2.8"/>
+<text x="325" y="971" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">Steam / condensate</text>
+<line x1="483.8" y1="966" x2="528.8" y2="966" stroke="#50565f" stroke-width="1.6" stroke-dasharray="7,5.5"/>
+<text x="538.8" y="971" font-size="12" font-weight="normal" fill="#5a6472" text-anchor="start">DCS / instrument signal</text>
+<text x="1445" y="940" font-size="9" font-weight="normal" fill="#5a6472" text-anchor="end">Drawing: T101-PID-001  |  Rev A</text>
+</svg>

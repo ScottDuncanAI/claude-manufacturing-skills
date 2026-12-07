@@ -109,15 +109,9 @@ A signal line with no arrowhead is ambiguous and counts as a defect.
 
 ### 4. Control valves and failure position
 
-Body: two triangles meeting at a point (bowtie), white fill, stroke 1.6, miter joins.
+A valve is always a body plus an actuator, composed from two symbol files. Pick the body for the service and the actuator for how it is driven — `references/symbol-index.md` lists both sets with the common pairings.
 
-Actuator, drawn on the side the signal arrives from:
-- Diaphragm: rounded rectangle on a short stem
-- Piston: plain rectangle
-- Motor: circle containing `M`
-- Solenoid: rectangle containing `S`
-
-Drawing the actuator below the valve is acceptable and often necessary when the controller sits below the pipe. Do not route a signal up and across a process line just to reach an actuator on top.
+Draw the actuator on the side the signal arrives from. `cvalve(actuator='below')` mirrors the valve about the process line, so the actuator and stem change sides while the inlet and outlet stay put. Putting it below is acceptable and often necessary when the controller sits below the pipe; do not route a signal up and across a process line just to reach an actuator on top.
 
 **Failure position** goes next to the valve tag: `FC` fail closed, `FO` fail open, `FL` fail last/locked. Choose from the process consequence:
 - Steam or fuel to a heater: **FC** (loss of air stops heat input)
@@ -144,20 +138,38 @@ Draw the master to one side of the slave and the remote-SP leg as a short horizo
 
 ### 6. Equipment symbols
 
-| Equipment | Symbol |
-|---|---|
-| Vertical vessel / tank | Rounded rectangle, corner radius ~10% of width |
-| Horizontal drum | Rounded rectangle, landscape |
-| Column | Tall rectangle with internal tray lines |
-| Shell and tube exchanger | Rectangle with tube-side U-path through it |
-| Submerged coil | Serpentine inside the vessel, in the heating-medium color |
-| Agitator | Motor box on top, shaft down the centerline, blades as two angled parallelograms |
-| Centrifugal pump | Circle with a tangential discharge |
-| Steam trap | Small square with a diagonal |
+Geometry is not described here. All 52 symbols live in `assets/symbols/` and are
+the single source of truth; `references/symbol-index.md` says which to reach for
+and why. A prose table repeating their shapes would only drift out of step with
+the files.
 
-Show normal liquid level as a dashed line in the process-liquid color, with liquid fill below it. It gives the reader an instant check that every nozzle is on the right side of the surface.
+Two things this reference does still own:
+
+Show normal liquid level as a dashed line in the process-liquid color, with liquid fill below it. It gives the reader an instant check that every nozzle is on the right side of the surface. `vessel(level=…)` clips that fill to the straight shell, because a level line drawn across head curvature is wrong.
+
+A submerged coil, sparger, or dip pipe has no symbol — it is drawn inside a vessel and sized to it, so draw it as a serpentine in the heating-medium color and keep it below the level line.
 
 Equipment tag goes in dead space near the equipment: tag, service description, and key dimensions. Below the vessel is usually the clearest place. Center it on the equipment centerline, and check it against any line dropping from the bottom head.
+
+### 6a. Stream topology that reviewers check first
+
+**A pump takes one suction. Splits happen on the discharge.** A reflux drum has a
+single liquid draw-off; it goes to the pump, and reflux and product branch off
+the *discharge* header. Drawing two nozzles on the drum — one to the pump, one to
+product — says the vessel has two independent liquid outlets and that product
+leaves under gravity at drum pressure. It does not, and the drawing has invented
+a second flow path.
+
+The same rule catches most stream errors on a conceptual sheet:
+
+- One outlet per service per vessel unless there is a reason for two, and say the
+  reason in a note.
+- A branch is a tee on a header, not a second nozzle.
+- Anything leaving a vessel below the liquid level and going anywhere useful
+  needs a pump or enough static head — if neither is drawn, the flow is imaginary.
+- Every stream that enters a piece of equipment leaves it somewhere. A reboiler
+  with steam in and no condensate out, or a centrifuge with feed in and only one
+  outlet, is an unclosed balance.
 
 ### 7. Line and stream identification
 
@@ -180,3 +192,8 @@ Off-page connectors (a pentagon with the destination sheet number) are optional 
 - Legend listing a line type that does not appear on the sheet
 - No failure position on control valves
 - Conceptual drawing with no `NOT FOR CONSTRUCTION` stamp
+- Controller output arrow stopping short of the valve instead of touching the actuator
+- A line crossing the equipment it connects to, because it approached the nozzle
+  from the wrong side
+- Two nozzles on a drum where one draw-off and a discharge tee were meant
+- An arrowhead in open space, left over from a line that was rerouted

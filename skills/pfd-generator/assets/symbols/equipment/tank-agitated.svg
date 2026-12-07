@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 158" width="104" height="158"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/tank-agitated"
+     data-anchor-top="32,20" data-anchor-bottom="52,152" data-anchor-side="99,72"
+     data-anchor-side-lower="99,110"
+     data-liquid-level="70" data-shell="17,32,87,124">
+  <title>Agitated tank, top-entry mixer</title>
+  <desc>Flat top, dished bottom head, top-entering shaft with a pitched-blade turbine.
+        Dashed line at y=70 is normal liquid level - a submerged inlet, sparger, or coil must
+        sit below it, a splash-fill inlet above it. Motor drawn as a box on the head. The
+        side anchor is at x=99, the outboard end of the nozzle, not the shell.
+        `side` and `side-lower` are a pair: a heating coil enters high and drains
+        low, so use both. Either is dropped automatically if nothing connects.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M17,32 L17,124 A35,17 0 0 0 87,124 L87,32 Z" class="pid-fill" fill="#f7f8fa"/>
+  <line x1="17" y1="32" x2="87" y2="32"/>
+  <g stroke-width="1" stroke-dasharray="6,4" class="pid-aid">
+    <line x1="17" y1="70" x2="87" y2="70"/>
+  </g>
+  <rect x="42" y="4" width="20" height="16" class="pid-bg" fill="#ffffff" stroke-width="1.6"/>
+  <line x1="52" y1="20" x2="52" y2="104" stroke-width="1.6"/>
+  <g stroke-width="1.8" stroke-linejoin="round">
+    <path d="M38,98 L52,104 L66,98" fill="none"/>
+    <path d="M38,110 L52,104 L66,110" fill="none"/>
+  </g>
+  <g data-nozzle="top">
+    <line x1="32" y1="32" x2="32" y2="20"/>
+    <line class="pid-flange" x1="27" y1="20" x2="37" y2="20" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="bottom">
+    <line x1="52" y1="141" x2="52" y2="152"/>
+    <line class="pid-flange" x1="47" y1="152" x2="57" y2="152" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="side">
+    <line x1="87" y1="72" x2="99" y2="72"/>
+    <line class="pid-flange" x1="99" y1="67" x2="99" y2="77" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="side-lower">
+    <line x1="87" y1="110" x2="99" y2="110"/>
+    <line class="pid-flange" x1="99" y1="105" x2="99" y2="115" stroke-width="2.2"/>
+  </g>
+</svg>

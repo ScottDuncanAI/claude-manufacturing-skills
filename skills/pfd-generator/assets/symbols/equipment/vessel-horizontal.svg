@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 94" width="164" height="94"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/vessel-horizontal"
+     data-anchor-top="62,8" data-anchor-bottom="102,88"
+     data-anchor-left="8,48" data-anchor-right="156,48"
+     data-tangent-lines="32,132" data-shell="32,24,132,72" data-liquid-level="56">
+  <title>Horizontal vessel, 2:1 elliptical heads</title>
+  <desc>Shell x 32 to 132, tangent lines at those stations, heads drawn as 2:1 ellipses
+        (rx 15, ry 24). The usual separator, reflux drum, or knockout pot. Vapour leaves the
+        top, liquid the bottom, and the level connections go on a head or a bridle - not on
+        the head curvature. Draw the level instrument bridle explicitly if the level is
+        controlled; a horizontal drum with no level device is an unbounded inventory.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M32,24 L132,24 A15,24 0 0 1 132,72 L32,72 A15,24 0 0 1 32,24 Z"
+        class="pid-fill" fill="#f7f8fa"/>
+  <g stroke-width="0.9" stroke-dasharray="5,4" class="pid-aid">
+    <line x1="32" y1="24" x2="32" y2="72"/>
+    <line x1="132" y1="24" x2="132" y2="72"/>
+    <line x1="32" y1="56" x2="132" y2="56"/>
+  </g>
+  <g data-nozzle="top">
+    <line x1="62" y1="24" x2="62" y2="8"/>
+    <line class="pid-flange" x1="57" y1="8" x2="67" y2="8" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="bottom">
+    <line x1="102" y1="72" x2="102" y2="88"/>
+    <line class="pid-flange" x1="97" y1="88" x2="107" y2="88" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="left">
+    <line x1="17" y1="48" x2="8" y2="48"/>
+    <line class="pid-flange" x1="8" y1="43" x2="8" y2="53" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="right">
+    <line x1="147" y1="48" x2="156" y2="48"/>
+    <line class="pid-flange" x1="156" y1="43" x2="156" y2="53" stroke-width="2.2"/>
+  </g>
+</svg>

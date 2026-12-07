@@ -1,10 +1,16 @@
-# Preferred renderer — faithful, including arrowheads.
+# Rendering is optional to install. pid_lib.render() tries each of these in turn
+# and uses the first that works, so on many machines you need install nothing:
+# headless Chrome or Edge is found automatically and is a faithful renderer.
+
+# Preferred when it installs — faithful, including arrowheads.
 # Needs native Cairo/GTK libraries, which pip does not supply on Windows.
 cairosvg>=2.7
 pillow>=10.0
 
-# Pure-Python fallback for when cairosvg will not install (typically Windows).
-# Renders dashes, fonts, colors, and geometry correctly, but drops SVG <marker>
-# arrowheads. Read the render step in SKILL.md before relying on it.
+# Last-resort pure-Python fallback. Renders dashes, fonts, colors and geometry
+# correctly, but drops SVG <marker> arrowheads. Read the render step in SKILL.md
+# before relying on it — a missing arrowhead there is an artifact, not a defect.
 svglib>=1.5
 pymupdf>=1.24
+
+# symbols.py, check_layout.py and the drawing itself need only the standard library.

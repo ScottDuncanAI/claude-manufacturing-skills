@@ -17,7 +17,6 @@
       "description": "Generate conceptual PFDs from process descriptions, with editable SVG output, instrumentation, and complete control loops.",
       "category": "process-engineering",
       "tags": [
-        "p&id",
         "pfd",
         "diagram",
         "isa-5.1",

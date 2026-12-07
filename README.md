@@ -16,6 +16,8 @@ Claude PFD Generator is a [Claude skill](https://code.claude.com/docs/en/skills)
 - The Python script that generated the drawing, so Claude can revise it when you request a change.
 - Engineering assumptions and any limitations identified while drawing.
 
+The drawings use a library of 52 symbols (CC0), one SVG file each, with named connection points so lines always land on a nozzle. They are in `skills/pfd-generator/assets/symbols/`.
+
 ## Install
 
 Choose the option that matches how you use Claude.
@@ -66,13 +68,14 @@ The skill instructs Claude to render and inspect the drawing, make corrections, 
 skills/pfd-generator/
   SKILL.md                           Drawing instructions
   references/                        Instrumentation and layout conventions
+  assets/symbols/                    The 52 symbols, CC0, one SVG each
   scripts/                           SVG components and Python dependencies
   examples/                          Example PFD and editable SVG
 ```
 
 ## Limits
 
-The output is a conceptual PFD. It is not an issued-for-design P&ID, does not size equipment or relief devices, and does not perform hazard analysis. A qualified engineer must review the drawing before relying on it.
+The output is a conceptual PFD. For a P&ID showing every valve, vent, drain and instrument, use the separate P&ID Generator skill, which can start from a PFD drawn by this one. This output is not an issued-for-design P&ID, does not size equipment or relief devices, and does not perform hazard analysis. A qualified engineer must review the drawing before relying on it.
 
 ## Contributing
 

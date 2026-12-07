@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 22" width="48" height="22"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/actuators/solenoid"
+     data-anchor-stem="24,20" data-anchor-signal="33,10">
+  <title>Solenoid actuator</title>
+  <desc>Two position only. Usually drawn on a small trip or vent valve, or stacked on the
+        air line to a diaphragm actuator as the trip element in an interlock. The S is part
+        of the symbol, not a tag.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="24" y1="20" x2="24" y2="16"/>
+  <rect x="15" y="4" width="18" height="12" class="pid-bg" fill="#ffffff"/>
+  <text x="24" y="13" font-family="Helvetica, Arial, sans-serif" font-size="9.5"
+        text-anchor="middle" fill="currentColor" stroke="none">S</text>
+</svg>

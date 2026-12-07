@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 22" width="48" height="22"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/actuators/handwheel"
+     data-anchor-stem="24,20">
+  <title>Handwheel actuator, manual</title>
+  <desc>Rising stem shown with the handwheel edge on. Manual isolation. No signal anchor,
+        because a hand valve carries no instrument connection.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="24" y1="20" x2="24" y2="10"/>
+  <line x1="14" y1="10" x2="34" y2="10"/>
+</svg>

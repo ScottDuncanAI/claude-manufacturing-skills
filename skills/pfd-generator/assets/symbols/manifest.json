@@ -1,0 +1,1214 @@
+{
+  "name": "pfd-generator symbols",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "count": 52,
+  "frame": {
+    "valve_process_line_y": 32,
+    "valve_faces_x": [
+      4,
+      44
+    ],
+    "stem_anchor": [
+      24,
+      20
+    ],
+    "note": "Valve bodies and actuators share one 48-wide frame. compose() overlays them with zero translation."
+  },
+  "classes": {
+    "pid-bg": "opaque fill that occludes whatever the symbol sits on top of",
+    "pid-fill": "shell tint for vessel interiors",
+    "pid-aid": "drafting aid - tangent lines, liquid levels; safe to delete",
+    "pid-flange": "nozzle flange ticks; safe to delete"
+  },
+  "symbols": [
+    {
+      "id": "equipment/air-cooler",
+      "file": "equipment/air-cooler.svg",
+      "category": "equipment",
+      "size": [
+        124.0,
+        92.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          29.0
+        ],
+        "outlet": [
+          120.0,
+          29.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/blower-fan",
+      "file": "equipment/blower-fan.svg",
+      "category": "equipment",
+      "size": [
+        60.0,
+        66.0
+      ],
+      "anchors": {
+        "discharge": [
+          34.0,
+          4.0
+        ],
+        "inlet": [
+          4.0,
+          34.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/centrifuge",
+      "file": "equipment/centrifuge.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        100.0
+      ],
+      "anchors": {
+        "feed": [
+          52.0,
+          4.0
+        ],
+        "liquid-out": [
+          100.0,
+          58.0
+        ],
+        "solids-out": [
+          52.0,
+          92.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/clarifier",
+      "file": "equipment/clarifier.svg",
+      "category": "equipment",
+      "size": [
+        140.0,
+        108.0
+      ],
+      "anchors": {
+        "feed": [
+          8.0,
+          40.0
+        ],
+        "overflow": [
+          132.0,
+          30.0
+        ],
+        "sludge": [
+          70.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/column-packed",
+      "file": "equipment/column-packed.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        220.0
+      ],
+      "anchors": {
+        "bottoms": [
+          46.0,
+          214.0
+        ],
+        "feed": [
+          8.0,
+          116.0
+        ],
+        "overhead": [
+          46.0,
+          6.0
+        ],
+        "reboiler-return": [
+          88.0,
+          178.0
+        ],
+        "reflux": [
+          8.0,
+          52.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/column-trayed",
+      "file": "equipment/column-trayed.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        220.0
+      ],
+      "anchors": {
+        "bottoms": [
+          46.0,
+          214.0
+        ],
+        "feed": [
+          8.0,
+          116.0
+        ],
+        "overhead": [
+          46.0,
+          6.0
+        ],
+        "reboiler-return": [
+          88.0,
+          178.0
+        ],
+        "reflux": [
+          8.0,
+          52.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/compressor-centrifugal",
+      "file": "equipment/compressor-centrifugal.svg",
+      "category": "equipment",
+      "size": [
+        112.0,
+        88.0
+      ],
+      "anchors": {
+        "discharge": [
+          88.0,
+          84.0
+        ],
+        "suction": [
+          58.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/cyclone",
+      "file": "equipment/cyclone.svg",
+      "category": "equipment",
+      "size": [
+        80.0,
+        132.0
+      ],
+      "anchors": {
+        "gas-out": [
+          40.0,
+          8.0
+        ],
+        "inlet": [
+          8.0,
+          34.0
+        ],
+        "solids-out": [
+          40.0,
+          124.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/ejector",
+      "file": "equipment/ejector.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        72.0
+      ],
+      "anchors": {
+        "discharge": [
+          92.0,
+          32.0
+        ],
+        "motive": [
+          4.0,
+          32.0
+        ],
+        "suction": [
+          34.0,
+          68.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/exchanger-plate",
+      "file": "equipment/exchanger-plate.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        96.0
+      ],
+      "anchors": {
+        "cold-in": [
+          92.0,
+          66.0
+        ],
+        "cold-out": [
+          92.0,
+          30.0
+        ],
+        "hot-in": [
+          4.0,
+          30.0
+        ],
+        "hot-out": [
+          4.0,
+          66.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/exchanger-shell-tube",
+      "file": "equipment/exchanger-shell-tube.svg",
+      "category": "equipment",
+      "size": [
+        124.0,
+        96.0
+      ],
+      "anchors": {
+        "shell-in": [
+          50.0,
+          10.0
+        ],
+        "shell-out": [
+          92.0,
+          86.0
+        ],
+        "tube-in": [
+          4.0,
+          34.0
+        ],
+        "tube-out": [
+          4.0,
+          62.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/filter",
+      "file": "equipment/filter.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        96.0
+      ],
+      "anchors": {
+        "drain": [
+          48.0,
+          88.0
+        ],
+        "inlet": [
+          4.0,
+          40.0
+        ],
+        "outlet": [
+          92.0,
+          56.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/fired-heater",
+      "file": "equipment/fired-heater.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        140.0
+      ],
+      "anchors": {
+        "fuel": [
+          4.0,
+          124.0
+        ],
+        "inlet": [
+          4.0,
+          58.0
+        ],
+        "outlet": [
+          100.0,
+          86.0
+        ],
+        "stack": [
+          52.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/flare-elevated",
+      "file": "equipment/flare-elevated.svg",
+      "category": "equipment",
+      "size": [
+        76.0,
+        164.0
+      ],
+      "anchors": {
+        "flare-gas": [
+          38.0,
+          156.0
+        ],
+        "pilot": [
+          68.0,
+          120.0
+        ],
+        "steam": [
+          8.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-centrifugal",
+      "file": "equipment/pump-centrifugal.svg",
+      "category": "equipment",
+      "size": [
+        60.0,
+        66.0
+      ],
+      "anchors": {
+        "discharge": [
+          34.0,
+          4.0
+        ],
+        "suction": [
+          4.0,
+          34.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-positive-displacement",
+      "file": "equipment/pump-positive-displacement.svg",
+      "category": "equipment",
+      "size": [
+        68.0,
+        88.0
+      ],
+      "anchors": {
+        "discharge": [
+          64.0,
+          53.0
+        ],
+        "suction": [
+          4.0,
+          53.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/reactor-jacketed",
+      "file": "equipment/reactor-jacketed.svg",
+      "category": "equipment",
+      "size": [
+        108.0,
+        158.0
+      ],
+      "anchors": {
+        "bottom": [
+          56.0,
+          152.0
+        ],
+        "jacket-in": [
+          100.0,
+          118.0
+        ],
+        "jacket-out": [
+          100.0,
+          60.0
+        ],
+        "top": [
+          40.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/reboiler-kettle",
+      "file": "equipment/reboiler-kettle.svg",
+      "category": "equipment",
+      "size": [
+        124.0,
+        96.0
+      ],
+      "anchors": {
+        "bottoms": [
+          100.0,
+          90.0
+        ],
+        "condensate-out": [
+          4.0,
+          64.0
+        ],
+        "feed": [
+          40.0,
+          90.0
+        ],
+        "steam-in": [
+          4.0,
+          48.0
+        ],
+        "vapour-out": [
+          52.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/tank-agitated",
+      "file": "equipment/tank-agitated.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        158.0
+      ],
+      "anchors": {
+        "bottom": [
+          52.0,
+          152.0
+        ],
+        "side": [
+          99.0,
+          72.0
+        ],
+        "side-lower": [
+          99.0,
+          110.0
+        ],
+        "top": [
+          32.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/tank-atmospheric",
+      "file": "equipment/tank-atmospheric.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        130.0
+      ],
+      "anchors": {
+        "bottom": [
+          52.0,
+          124.0
+        ],
+        "side": [
+          95.0,
+          50.0
+        ],
+        "top": [
+          52.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/vessel-horizontal",
+      "file": "equipment/vessel-horizontal.svg",
+      "category": "equipment",
+      "size": [
+        164.0,
+        94.0
+      ],
+      "anchors": {
+        "bottom": [
+          102.0,
+          88.0
+        ],
+        "left": [
+          8.0,
+          48.0
+        ],
+        "right": [
+          156.0,
+          48.0
+        ],
+        "top": [
+          62.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/vessel-vertical",
+      "file": "equipment/vessel-vertical.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        164.0
+      ],
+      "anchors": {
+        "bottom": [
+          42.0,
+          158.0
+        ],
+        "side-lower": [
+          84.0,
+          110.0
+        ],
+        "side-upper": [
+          84.0,
+          58.0
+        ],
+        "top": [
+          42.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/reducer-concentric",
+      "file": "fittings/reducer-concentric.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "large": [
+          4.0,
+          32.0
+        ],
+        "small": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/reducer-eccentric",
+      "file": "fittings/reducer-eccentric.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "large": [
+          4.0,
+          32.0
+        ],
+        "small": [
+          44.0,
+          37.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/restriction-orifice",
+      "file": "fittings/restriction-orifice.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/spectacle-blind",
+      "file": "fittings/spectacle-blind.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/steam-trap",
+      "file": "fittings/steam-trap.svg",
+      "category": "fittings",
+      "size": [
+        44.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          22.0,
+          4.0
+        ],
+        "outlet": [
+          22.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/strainer",
+      "file": "fittings/strainer.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        52.0
+      ],
+      "anchors": {
+        "blowdown": [
+          27.0,
+          46.0
+        ],
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/bubble-dcs",
+      "file": "instruments/bubble-dcs.svg",
+      "category": "instruments",
+      "size": [
+        30.0,
+        30.0
+      ],
+      "anchors": {
+        "bottom": [
+          15.0,
+          29.0
+        ],
+        "center": [
+          15.0,
+          15.0
+        ],
+        "left": [
+          1.0,
+          15.0
+        ],
+        "right": [
+          29.0,
+          15.0
+        ],
+        "top": [
+          15.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/bubble-field",
+      "file": "instruments/bubble-field.svg",
+      "category": "instruments",
+      "size": [
+        30.0,
+        30.0
+      ],
+      "anchors": {
+        "bottom": [
+          15.0,
+          29.0
+        ],
+        "center": [
+          15.0,
+          15.0
+        ],
+        "left": [
+          1.0,
+          15.0
+        ],
+        "right": [
+          29.0,
+          15.0
+        ],
+        "top": [
+          15.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/bubble-panel",
+      "file": "instruments/bubble-panel.svg",
+      "category": "instruments",
+      "size": [
+        30.0,
+        30.0
+      ],
+      "anchors": {
+        "bottom": [
+          15.0,
+          29.0
+        ],
+        "center": [
+          15.0,
+          15.0
+        ],
+        "left": [
+          1.0,
+          15.0
+        ],
+        "right": [
+          29.0,
+          15.0
+        ],
+        "top": [
+          15.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/bubble-plc",
+      "file": "instruments/bubble-plc.svg",
+      "category": "instruments",
+      "size": [
+        38.0,
+        38.0
+      ],
+      "anchors": {
+        "bottom": [
+          19.0,
+          37.0
+        ],
+        "center": [
+          19.0,
+          19.0
+        ],
+        "left": [
+          1.0,
+          19.0
+        ],
+        "right": [
+          37.0,
+          19.0
+        ],
+        "top": [
+          19.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/pressure-gauge",
+      "file": "instruments/pressure-gauge.svg",
+      "category": "instruments",
+      "size": [
+        44.0,
+        52.0
+      ],
+      "anchors": {
+        "center": [
+          22.0,
+          17.0
+        ],
+        "process": [
+          22.0,
+          48.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/rotameter",
+      "file": "instruments/rotameter.svg",
+      "category": "instruments",
+      "size": [
+        48.0,
+        72.0
+      ],
+      "anchors": {
+        "inlet": [
+          24.0,
+          68.0
+        ],
+        "outlet": [
+          24.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/thermowell",
+      "file": "instruments/thermowell.svg",
+      "category": "instruments",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "connection": [
+          24.0,
+          14.0
+        ],
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "valves/actuators/diaphragm",
+      "file": "valves/actuators/diaphragm.svg",
+      "category": "actuators",
+      "size": [
+        48.0,
+        22.0
+      ],
+      "anchors": {
+        "signal": [
+          24.0,
+          4.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/actuators/handwheel",
+      "file": "valves/actuators/handwheel.svg",
+      "category": "actuators",
+      "size": [
+        48.0,
+        22.0
+      ],
+      "anchors": {
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/actuators/lever",
+      "file": "valves/actuators/lever.svg",
+      "category": "actuators",
+      "size": [
+        48.0,
+        22.0
+      ],
+      "anchors": {
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/actuators/motor",
+      "file": "valves/actuators/motor.svg",
+      "category": "actuators",
+      "size": [
+        48.0,
+        22.0
+      ],
+      "anchors": {
+        "signal": [
+          33.0,
+          9.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/actuators/piston",
+      "file": "valves/actuators/piston.svg",
+      "category": "actuators",
+      "size": [
+        48.0,
+        22.0
+      ],
+      "anchors": {
+        "signal": [
+          24.0,
+          4.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/actuators/solenoid",
+      "file": "valves/actuators/solenoid.svg",
+      "category": "actuators",
+      "size": [
+        48.0,
+        22.0
+      ],
+      "anchors": {
+        "signal": [
+          33.0,
+          10.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/ball",
+      "file": "valves/bodies/ball.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/butterfly",
+      "file": "valves/bodies/butterfly.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/diaphragm",
+      "file": "valves/bodies/diaphragm.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/gate",
+      "file": "valves/bodies/gate.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/globe",
+      "file": "valves/bodies/globe.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/plug",
+      "file": "valves/bodies/plug.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/bodies/three-way",
+      "file": "valves/bodies/three-way.svg",
+      "category": "valve bodies",
+      "size": [
+        48.0,
+        58.0
+      ],
+      "anchors": {
+        "port-a": [
+          4.0,
+          32.0
+        ],
+        "port-b": [
+          44.0,
+          32.0
+        ],
+        "port-c": [
+          24.0,
+          52.0
+        ],
+        "stem": [
+          24.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "valves/check",
+      "file": "valves/check.svg",
+      "category": "valves",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "valves/regulator-self-contained",
+      "file": "valves/regulator-self-contained.svg",
+      "category": "valves",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "valves/relief-psv",
+      "file": "valves/relief-psv.svg",
+      "category": "valves",
+      "size": [
+        52.0,
+        78.0
+      ],
+      "anchors": {
+        "inlet": [
+          26.0,
+          70.0
+        ],
+        "outlet": [
+          46.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "id": "valves/rupture-disc",
+      "file": "valves/rupture-disc.svg",
+      "category": "valves",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    }
+  ]
+}

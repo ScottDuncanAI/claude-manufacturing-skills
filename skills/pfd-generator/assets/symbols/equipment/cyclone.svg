@@ -1,0 +1,36 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 132" width="80" height="132"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/cyclone"
+     data-anchor-inlet="8,34" data-anchor-gas-out="40,8" data-anchor-solids-out="40,124"
+     data-shell="16,24,64,64">
+  <title>Cyclone separator</title>
+  <desc>Cylinder over a cone, with a tangential inlet and a vortex finder down the middle.
+        Separates solids or droplets from gas by spinning them to the wall. The inlet is
+        tangential, not radial - that is what makes it work, so keep the inlet on the side of
+        the cylinder. The solids leg must stay sealed against gas short-circuiting up it:
+        draw a rotary valve, a dipleg, or a receiving hopper, never an open end.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M16,24 L64,24 L64,64 L40,112 L16,64 Z" class="pid-fill" fill="#f7f8fa"/>
+  <line x1="16" y1="64" x2="64" y2="64" stroke-width="1" stroke-dasharray="5,4" class="pid-aid"/>
+  <line x1="40" y1="24" x2="40" y2="8"/>
+  <line x1="40" y1="40" x2="40" y2="24" stroke-width="1.4" class="pid-aid"/>
+  <g data-nozzle="inlet">
+    <line x1="8" y1="34" x2="16" y2="34"/>
+    <line class="pid-flange" x1="8" y1="29" x2="8" y2="39" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="solids-out">
+    <line x1="40" y1="112" x2="40" y2="124"/>
+    <line class="pid-flange" x1="35" y1="124" x2="45" y2="124" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="gas-out">
+    <line class="pid-flange" x1="35" y1="8" x2="45" y2="8" stroke-width="2.2"/>
+  </g>
+</svg>

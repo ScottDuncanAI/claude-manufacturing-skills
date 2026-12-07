@@ -11,6 +11,10 @@ venv/
 /out.svg
 /output/
 
+# Local dev only — a junction pointing at skills/pfd-generator so Claude Code
+# loads the in-progress skill from this folder instead of the installed plugin.
+/.claude/
+
 # OS
 .DS_Store
 Thumbs.db

@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30" height="30"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"
+     data-symbol="instruments/bubble-field"
+     data-anchor-center="15,15" data-anchor-top="15,1" data-anchor-bottom="15,29"
+     data-anchor-left="1,15" data-anchor-right="29,15">
+  <title>Instrument balloon, field mounted</title>
+  <desc>Plain circle, diameter 28. No line means the instrument is mounted in the field
+        and is not normally accessible to the operator. Carries no text: the tag is drawn
+        on the sheet at the center anchor so it stays editable and per-instance.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <circle cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff"/>
+</svg>
