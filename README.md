@@ -1,139 +1,86 @@
-# Chemical Manufacturing Skills for Claude
+# Claude PFD Generator
 
-By Scott Duncan. Reach me on LinkedIn here: https://www.linkedin.com/in/s-r-duncan/
+By Scott Duncan. Find me on [LinkedIn](https://www.linkedin.com/in/scottduncanai/) or at [scottduncanai.com](https://scottduncanai.com/).
 
-A collection of [Claude Skills](https://code.claude.com/docs/en/skills) that encode chemical manufacturing engineering practices so that Claude produces work a practicing engineer would actually accept, rather than something that merely looks plausible.
+**Describe a process in plain English. Get an editable process flow diagram.**
 
-Ask a general-purpose model for a PFD and you get a steam coil above the liquid level, an open control loop, a tag hidden under a valve body. A skill brings the standards and the review checklist into the session so those defects get caught first.
+Claude PFD Generator is a [Claude skill](https://code.claude.com/docs/en/skills) that turns a process description into a conceptual PFD. It guides Claude through laying out the equipment, drawing process streams and control loops, and checking the result before delivery. No coding experience is required.
 
-![Conceptual PFD of the C-201 depropanizer: distillation column with overhead condenser, reflux drum and pump, and kettle reboiler, with reflux flow control and a reboiler temperature-to-steam cascade](skills/pfd-generator/examples/c-201-distillation-column.png)
+![Conceptual PFD of the C-201 depropanizer with an overhead condenser, reflux drum and pump, and kettle reboiler](skills/pfd-generator/examples/c-201-distillation-column.png)
 
-*Claude's output using the pfd-generator skill. A PFD of a depropanizer unit which includes process flows and control logic. Delivered as an [editable SVG](skills/pfd-generator/examples/c-201-distillation-column.svg).*
+*A depropanizer PFD generated with the skill, including process flows and control logic. [Open the editable SVG](skills/pfd-generator/examples/c-201-distillation-column.svg).*
 
-## Skills
+## What you get
 
-| Skill | Produces | Triggers on |
-|---|---|---|
-| [`pfd-generator`](skills/pfd-generator) | A conceptual PFD as editable SVG, plus the Python script that generated it | A process description with a request to draw, diagram, sketch, or visualize it; any mention of P&ID, PFD, control loop drawings, or cascade control; a request to edit an existing PFD SVG |
+- An editable SVG with equipment, process streams, instrumentation, and control loops.
+- The Python script that generated the drawing, so Claude can revise it when you request a change.
+- Engineering assumptions and any limitations identified while drawing.
 
-Additional skills will be added over time.
-
-## The symbol library
-
-The most common piece of feedback on the first release was that there was no
-standard symbol set — the drawings were assembled from geometry written inline,
-so a valve was a valve only because the coordinates happened to make one.
-
-There are now **52 symbols**, and they are the single source of truth for every
-shape the skill draws. Nothing is hand-drawn inline any more.
-
-![Contact sheet of all 52 symbols: instruments, valve bodies, actuators, self-acting valves, equipment and fittings](skills/pfd-generator/examples/symbol-library.png)
-
-They were **drawn from scratch**, from the definition of each symbol rather than
-by tracing artwork — nothing was copied, converted, or imported from ISA-5.1,
-ISO 10628, a vendor library, or a stencil download. What a standard communicates
-is a convention (a circle is an instrument; two triangles apex to apex are a
-valve); what a standards body owns is its published document. So these follow the
-conventions without reproducing anyone's artwork, and they are released
-**CC0-1.0** — public domain, no attribution required — so you can lift them into
-your own tooling. The reasoning and the rules for adding more are in
-[`PROVENANCE.md`](skills/pfd-generator/assets/symbols/PROVENANCE.md).
-
-Each symbol declares its connection points **and the direction each one faces**,
-and lines are routed port to port rather than written as coordinates:
-
-```python
-v    = d.vessel(560, 300, 800, 640, level=470)
-pump = d.pump(700, 800)
-d.route(v['bottom'], pump['suction'], via=[(None, 760)])   # leaves and arrives correctly
-d.loop(tic['bottom'], cv['signal'])                        # arrow lands ON the actuator
-```
-
-Facing direction is what makes this more than tidiness. A pump's suction faces
-left; approach it from the right and the line runs over the pump body and
-terminates on its far side, leaving an arrowhead that appears to point nowhere.
-The router will not do that, and the checker reports it if anything else does.
-
-Speaking of which: `check_layout.py` reports symbol collisions, labels buried
-under a symbol or a line, lines ending in open space, lines crossing the
-equipment they connect to, unlabelled sheet-edge stubs, and badly proportioned
-placements. It is a screen, not a proof — on an early draft of the example above
-it returned zero findings while a control valve sat off its own line. That is why
-the skill still renders every drawing and looks at it before delivering.
+The drawings use a library of 52 symbols (CC0), one SVG file each, with named connection points so lines always land on a nozzle. They are in `skills/pfd-generator/assets/symbols/`.
 
 ## Install
 
-Pick whichever matches how you use Claude. The first one needs no terminal, no git, and no coding.
+Choose the option that matches how you use Claude.
 
-### In claude.ai — point and click
+### Claude Code
 
-1. **Download** [`pfd-generator.zip`](https://github.com/ScottDuncanAI/claude-manufacturing-skills/releases/download/skills-latest/pfd-generator.zip). Leave it zipped — that's the format Claude wants.
-2. **Turn the feature on.** In claude.ai, open **Settings → Capabilities** and switch on **Skills** and **Code execution and file creation**.
-3. **Upload it.** Go to **Customize → Skills**, click **+ → Create skill**, choose the zip, and toggle the skill on.
+1. Click **Code → Download ZIP** on this repository and extract the ZIP.
+2. Open the extracted `skills` folder. Copy `pfd-generator` into `.claude/skills/` in your home folder. Create the folders if they do not exist. To install it for a single project, use that project's `.claude/skills/` folder instead.
+3. Restart Claude Code and open the folder where you want to save your drawings.
 
-The same zip works in the Claude desktop app. You only do this once.
+Claude can help install the Python packages listed in `skills/pfd-generator/scripts/requirements.txt` when needed.
 
-### In Claude Code — as a plugin
+You can also install through Claude Code's plugin commands:
 
-Two commands, and `git pull` on your side keeps it current:
-
-```
+```text
 /plugin marketplace add ScottDuncanAI/claude-manufacturing-skills
-/plugin install pfd-generator@chem-mfg-skills
+/plugin install pfd-generator@claude-pfd-generator
 ```
 
-Use `/plugin install chem-mfg-skills-all@chem-mfg-skills` to get every skill in the collection, including ones added later.
+### Claude.ai
 
-### In Claude Code — by copying the folder
+1. Download [pfd-generator.zip](https://github.com/ScottDuncanAI/claude-manufacturing-skills/releases/download/skills-latest/pfd-generator.zip). Leave it zipped.
+2. In **Settings → Capabilities**, enable **Skills** and **Code execution and file creation**.
+3. Go to **Customize → Skills**, select **+ → Create skill**, upload the ZIP, and enable it.
 
-For yourself, or for a project so everyone in that repo gets it:
+## Draw your first PFD
 
-```bash
-cp -r skills/pfd-generator ~/.claude/skills/            # just you
-cp -r skills/pfd-generator <your-project>/.claude/skills/   # the whole repo
+Once the skill is installed, type a process description into Claude:
+
+> Draw a PFD of a steam-heated, agitated tank with temperature and level control.
+
+Claude uses the skill when your request matches its description. It may ask questions about the process before drawing.
+
+Open the SVG in your browser and review the equipment, streams, and controls. If a change is needed, describe it in the same conversation. The drawing's labels are editable text.
+
+For a guided exercise, follow [Start here](https://scottduncanai.com/start-here#sd-pfd).
+
+## How it works
+
+The skill gives Claude a drawing workflow, engineering conventions, and reusable SVG components. Claude plans the layout, generates the drawing with Python, and checks it for problems such as overlapping labels, crossed process lines, incorrect elevations, and incomplete control loops.
+
+The skill instructs Claude to render and inspect the drawing, make corrections, and repeat. If rendering is unavailable, Claude must say that the drawing has not been visually checked.
+
+## Repository layout
+
+```text
+.claude-plugin/marketplace.json       Claude Code plugin listing
+skills/pfd-generator/
+  SKILL.md                           Drawing instructions
+  references/                        Instrumentation and layout conventions
+  assets/symbols/                    The 52 symbols, CC0, one SVG each
+  scripts/                           SVG components and Python dependencies
+  examples/                          Example PFD and editable SVG
 ```
 
-Restart Claude Code after copying. Some skills carry Python dependencies — check for a `scripts/requirements.txt` inside the skill folder.
+## Limits
 
-## Drawing your first PFD
+The output is a conceptual PFD. For a P&ID showing every valve, vent, drain and instrument, use the separate P&ID Generator skill, which can start from a PFD drawn by this one. This output is not an issued-for-design P&ID, does not size equipment or relief devices, and does not perform hazard analysis. A qualified engineer must review the drawing before relying on it.
 
-Simply open Claude and describe the process you'd like depicted in a PFD. The skill will load automatically, there's no need to say "use the PFD generator skill to..). Example:
+## Contributing
 
-> Draw me a PFD for a jacketed batch reactor. Steam to the jacket on temperature control, cascaded from the batch temperature to the jacket outlet. Level indication on the reactor, agitator, and a bottoms transfer pump.
-
-Claude will ask a question or two about anything that changes the drawing, then hand back an SVG. Open it in a browser, or drop it into PowerPoint, Visio, or Illustrator — every tag and note is real text, so you can edit labels yourself. It also returns the script that drew it, so "move the steam header down and re-issue" is a small change rather than a redraw.
-
-Then read it like a reviewer. It is a conceptual drawing, and it is your name on anything you pass along.
-
-## What is a skill?
-
-A skill is a folder containing a `SKILL.md` file with a short YAML header and a set of instructions. Claude reads only the header by default; when the `description` matches what you're doing, it loads the full instructions and any supporting reference files, scripts, or templates in that folder.
-
-Practically: you don't invoke a skill. You describe your problem, and the right expertise loads itself.
-
-## Repo layout
-
-```
-.
-├── .claude-plugin/
-│   └── marketplace.json          plugin catalog — one entry per skill
-├── skills/
-│   └── pfd-generator/
-│       ├── SKILL.md              instructions Claude loads
-│       ├── references/           detail loaded on demand, not up front
-│       ├── assets/symbols/       the 52 symbols, CC0, one SVG each
-│       ├── scripts/              deterministic code the skill calls
-│       └── examples/             sample output and the script that made it
-└── templates/
-    └── skill-template/           scaffold for a new skill
-```
-
-One folder per skill. `templates/` deliberately sits outside `skills/` so the scaffold never loads as a real skill.
-
-## Adding a skill
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: copy `templates/skill-template/`, write the `description` carefully, add a `marketplace.json` entry and a row in the table above.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to report a drawing issue or improve the generator.
 
 ## License
 
-[MIT](LICENSE). The license covers the skill text and code — it does not transfer engineering judgment, and it does not make the output of these skills correct. Review before use.
+[MIT](LICENSE). The license covers the skill text and code. It does not make generated drawings correct or replace engineering judgment.

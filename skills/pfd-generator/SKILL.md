@@ -1,6 +1,6 @@
 ---
 name: pfd-generator
-description: Generate a conceptual PFD (process flow diagram) as an editable SVG, along with the Python script that produced it. Use when the user describes a process and asks to draw, diagram, sketch, or visualize it; when they mention a P&ID, PFD, control loop drawing, or cascade control; or when they ask to edit an existing P&ID SVG. Not a substitute for an issued-for-design P&ID - does not size equipment or relief devices and does not perform hazard analysis.
+description: Generate a conceptual PFD (process flow diagram) as an editable SVG, along with the Python script that produced it. Use when the user describes a process and asks to draw, diagram, sketch, or visualize it as a flow diagram; when they ask for a PFD, a control loop drawing, or a cascade control sketch; or when they ask to edit an existing PFD SVG. For a P&ID (piping and instrumentation diagram) showing every valve, vent, drain and instrument, use the pid-generator skill instead if it is installed. Does not size equipment or relief devices and does not perform hazard analysis.
 ---
 
 # PFD Generator
@@ -93,7 +93,7 @@ Use `d.pipe()` / `d.sig()` / `d.lead(x1,y1,x2,y2)` with raw coordinates only for
 
 Two things to know about sizing. Symbols have a fixed aspect ratio, so `vessel(x0, y0, x1, y1)` and `symbol(id, box=…)` **fit** into the box and centre what is left over rather than stretching. Ask for a box near the symbol's own proportions; `check_layout.py` reports it when you do not. And `cvalve(actuator='below')` mirrors the valve about the process line, which moves the actuator and the stem but leaves inlet and outlet exactly where they are.
 
-`scripts/symbols.py` loads the 50 symbols; `python symbols.py` lists every id with its anchors. `scripts/pid_lib.py` wraps the common ones — `bubble`, `cvalve`, `manual_valve`, `inline`, `vessel`, `pump`, `steam_trap`, `agitator`, plus `pipe`, `sig`, `lead`, `line_jump`, `txt`, `title`, `notes`, `legend`, `equip_tag`, `design_basis`, `revision` — and `d.symbol(id, box=…)` reaches everything else. Read `references/symbol-index.md` to choose a symbol, `pid_lib.py` before writing the script, `references/isa-conventions.md` for tag rules, and `references/layout-rules.md` for the layout geometry.
+`scripts/symbols.py` loads the 52 symbols; `python symbols.py` lists every id with its anchors. `scripts/pid_lib.py` wraps the common ones — `bubble`, `cvalve`, `manual_valve`, `inline`, `vessel`, `pump`, `steam_trap`, `agitator`, plus `pipe`, `sig`, `lead`, `line_jump`, `txt`, `title`, `notes`, `legend`, `equip_tag`, `design_basis`, `revision` — and `d.symbol(id, box=…)` reaches everything else. Read `references/symbol-index.md` to choose a symbol, `pid_lib.py` before writing the script, `references/isa-conventions.md` for tag rules, and `references/layout-rules.md` for the layout geometry.
 
 #### 4. Render, look at it, and fix — then repeat
 

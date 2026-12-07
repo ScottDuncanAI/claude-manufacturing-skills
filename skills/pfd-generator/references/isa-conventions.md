@@ -138,7 +138,7 @@ Draw the master to one side of the slave and the remote-SP leg as a short horizo
 
 ### 6. Equipment symbols
 
-Geometry is not described here. All 50 symbols live in `assets/symbols/` and are
+Geometry is not described here. All 52 symbols live in `assets/symbols/` and are
 the single source of truth; `references/symbol-index.md` says which to reach for
 and why. A prose table repeating their shapes would only drift out of step with
 the files.
